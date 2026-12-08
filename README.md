@@ -6,6 +6,8 @@ Project ini lanjutan kedua dari [War Tiket](https://github.com/kocwng/war-ticket
 
 Saring adalah middleware Go yang menilai setiap request "ambil kursi" (Hold). Kalau skornya terlalu mirip bot, request itu dijawab dengan challenge, bukan kursi. Modelnya gradient boosting yang dilatih di Python, lalu di-export ke Go supaya bisa jalan tanpa dependency, dengan parity test yang memastikan Go dan Python memberi skor yang sama.
 
+Hasilnya bisa diputar ulang di [kocwng.github.io/saring](https://kocwng.github.io/saring/): peta 1.500 kursi yang terisi di setiap policy, dan enam session yang dilihat dari dekat, lengkap dengan skor model di setiap Hold.
+
 Satu hal yang harus jelas dari awal: **semua trafiknya simulasi**. Aku tidak punya log war tiket sungguhan, jadi aku menulis simulator yang berisi ribuan manusia dan empat jenis bot. Itu artinya angka di bawah mengukur seberapa baik model mempelajari dunia yang aku buat sendiri. Sebagian besar README ini justru membahas di mana batasnya.
 
 ## Hasilnya
@@ -141,6 +143,7 @@ make wars-slow  # sama, dengan stok dua kali lipat
 make test       # unit test, termasuk parity Go vs Python
 make bench      # benchmark feature tracker dan inference
 make http-bench # load test HTTP lewat loopback, sekitar 3,5 menit
+make pages      # data untuk halaman replay di docs/
 ```
 
 `make train` butuh sekitar dua menit di MacBook Air M2.
@@ -159,9 +162,11 @@ internal/site/      site tiket mainan (stok per bagian, 409/410)
 internal/replay/    rekam request stream dari simulator, encoder HTTP, clock replay
 cmd/site/           site + middleware sebagai server
 cmd/loadgen/        replay war lewat HTTP: throughput, timed, bench
+cmd/pages/          tulis docs/data.js untuk halaman replay
 train/              training scikit-learn, threshold, leave-one-family-out
 model/              model.json dan parity.csv
 results/            laporan training dan hasil war (v1 = percobaan pertama)
+docs/               halaman replay untuk GitHub Pages
 ```
 
 ## Yang belum sempurna

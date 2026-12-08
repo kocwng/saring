@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saring Replay</title>
+<meta name="description" content="Replay Saring: siapa yang dapat kursi di war tiket yang disimulasikan, dengan dan tanpa model deteksi bot calo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/*
+Peta kursi stadion: kertas putih, tinta hitam. Kursi yang didapat orang hitam,
+kursi yang jatuh ke calo merah. Di seluruh halaman merah berarti hasil yang
+salah: kursi ke bot, atau orang yang kena challenge.
+*/
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #141414;
+  --ink-soft: #5e5e5e;
+  --rule: #dedede;
+  --wash: #f2f2f2;
+  --empty: #e6e6e6;
+  --red: #d22a1e;
+  --grey: #a8a8a8;
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 4px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+code { font: 500 0.9em/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.wide { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; }
+
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+.bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 22px 0; font-size: 14px; }
+.mark { font-stretch: 125%; font-weight: 800; font-size: 18px; letter-spacing: 0.02em; text-transform: uppercase; }
+.bar-right { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 6px 20px; }
+.bar a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.bar a:hover { color: var(--ink); border-color: var(--ink); }
+.lang { display: flex; gap: 2px; }
+.lang button { background: none; border: 0; padding: 2px 5px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-soft); border-bottom: 2px solid transparent; }
+.lang button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+h1 { margin: 56px 0 0; font-size: clamp(2.3rem, 6vw, 4.4rem); line-height: 0.98; max-width: 16ch; text-wrap: balance; }
+.lede { margin: 20px 0 0; max-width: 64ch; color: var(--ink-soft); font-size: 17px; }
+
+section.part { margin-top: 72px; padding-top: 20px; border-top: 3px solid var(--ink); }
+h2 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.05; }
+h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.part > .lede { margin-top: 12px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.chips button { background: var(--paper); border: 1px solid var(--ink); padding: 8px 13px; cursor: pointer; font-size: 15px; font-weight: 500; }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chips button:hover:not([aria-pressed="true"]) { background: var(--wash); }
+.chips.small { margin-top: 12px; align-items: center; }
+.chips.small span { font-size: 13px; color: var(--ink-soft); margin-right: 4px; }
+.chips.small button { padding: 4px 9px; font-size: 13px; }
+
+/* Peta kursi */
+.stage { margin-top: 28px; }
+#seats { display: block; width: 100%; }
+.transport { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+#play { background: var(--ink); color: var(--paper); border: 0; padding: 9px 16px 9px 13px; cursor: pointer; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 9px; flex: none; }
+#play .glyph { width: 0; height: 0; border-left: 9px solid currentColor; border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; }
+#play.playing .glyph { width: 9px; height: 11px; border: 0; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+#scrub { flex: 1; accent-color: var(--ink); min-width: 0; }
+#clock { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 6ch; text-align: right; }
+
+.readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+@media (max-width: 640px) { .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } }
+.readout span { display: block; }
+.lbl { font-size: 13px; color: var(--ink-soft); }
+.big { font-stretch: 125%; font-weight: 800; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.big.red { color: var(--red); }
+.story { margin: 22px 0 0; max-width: 66ch; font-size: 17px; min-height: 5.2em; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 18px 0 0; font-size: 14px; color: var(--ink-soft); }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.l-human { background: var(--ink); } .l-bot { background: var(--red); } .l-empty { background: var(--empty); }
+.l-tick { width: 2px !important; height: 12px; }
+
+/* Tabel perbandingan */
+.compare { margin-top: 44px; }
+.compare table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.compare th { text-align: left; font-size: 13px; font-weight: 600; color: var(--ink-soft); padding: 0 16px 10px 0; border-bottom: 1px solid var(--ink); }
+.compare td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.compare th:last-child, .compare td:last-child { padding-right: 0; }
+.compare .r { text-align: right; white-space: nowrap; }
+.compare .barcell { width: 44%; }
+.compare tbody tr { cursor: pointer; }
+.compare tbody tr:hover td { background: #f7f7f7; }
+.compare tr.on td { font-weight: 700; }
+.compare tr.on td:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--ink); margin-right: 8px; vertical-align: 1px; }
+.compare .red { color: var(--red); }
+.sbar { display: flex; height: 12px; width: 100%; }
+.sbar i { display: block; }
+.sbar .h { background: var(--ink); } .sbar .b { background: var(--red); }
+.spct { display: block; margin-top: 5px; font-size: 14px; }
+.compare figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-soft); max-width: 72ch; }
+.compare td[data-label]::before { display: none; }
+@media (max-width: 640px) {
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .compare td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 5px 0 0; border: 0; }
+  .compare td.name { display: block; padding: 0 0 6px; }
+  .compare td.barcell { display: block; width: 100%; padding: 2px 0 6px; }
+  .compare td[data-label]::before { display: inline; content: attr(data-label); font-size: 13px; color: var(--ink-soft); font-weight: 400; }
+}
+
+/* Satu session */
+.who { margin-top: 30px; font-size: 14px; color: var(--ink-soft); }
+.who b { color: var(--ink); font-weight: 600; }
+#timeline { display: block; width: 100%; margin-top: 14px; overflow: visible; }
+#timeline text { font: 12px var(--font); fill: var(--ink-soft); }
+#timeline .row-label { font-size: 12.5px; }
+.scores { margin-top: 22px; display: grid; gap: 14px; max-width: 760px; }
+.score-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 4.2rem; gap: 14px; align-items: center; font-size: 14px; }
+@media (max-width: 560px) { .score-row { grid-template-columns: minmax(0, 1fr) 3.8rem; } .score-row .track { grid-column: 1 / -1; grid-row: 2; } }
+.score-row .when { color: var(--ink-soft); }
+.score-row .when b { color: var(--ink); font-weight: 600; }
+.score-row .when b.red { color: var(--red); }
+.track { position: relative; height: 14px; background: var(--wash); }
+.track .fill { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.track .thr { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+.track .thr::after { content: attr(data-label); position: absolute; top: -17px; right: 4px; font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
+.score-row .val { font-stretch: 125%; font-weight: 800; font-size: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.session-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+@media (max-width: 760px) { .session-body { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+#s-story { margin: 0; font-size: 17px; max-width: 58ch; }
+.feat { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.feat td { padding: 7px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.feat td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 12px; white-space: nowrap; }
+.feat td small { display: block; font-size: 12px; color: var(--ink-soft); font-weight: 400; }
+
+/* Bot yang belum pernah dilihat */
+.lofo { margin-top: 32px; max-width: 760px; }
+.lofo-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 6px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.lofo-row .fam { font-weight: 600; grid-row: span 2; }
+.lofo-bar { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; gap: 12px; align-items: center; font-size: 13px; }
+.lofo-bar .t { position: relative; height: 10px; background: var(--wash); }
+.lofo-bar .t i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.lofo-bar.unseen .t i { background: var(--red); }
+.lofo-bar.unseen.ok .t i { background: var(--ink); }
+.lofo-bar b { font-variant-numeric: tabular-nums; text-align: right; }
+.lofo-bar small { grid-column: 1 / -1; color: var(--ink-soft); margin-top: -4px; }
+.lofo-key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--ink-soft); margin-top: 18px; }
+.lofo-key i { display: inline-block; width: 12px; height: 10px; margin-right: 6px; vertical-align: 0; }
+
+.specs { margin-top: 72px; padding-top: 20px; border-top: 3px solid var(--ink); }
+.spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 20px; }
+@media (max-width: 760px) { .spec-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+.specs dl { margin: 0; }
+.specs dl > div { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.specs dt { font-size: 12.5px; color: var(--ink-soft); }
+.specs dd { margin: 2px 0 0; font-size: 15px; }
+
+footer { margin-top: 48px; padding-block: 0 48px; font-size: 14px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px 24px; }
+footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <span class="mark">Saring</span>
+    <div class="bar-right">
+      <a href="https://github.com/kocwng/saring" rel="noopener" data-i18n="repo"></a>
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="id" lang="id" aria-pressed="true">ID</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <h1 class="wide" data-i18n="h1"></h1>
+  <p class="lede" data-i18n="lede"></p>
+
+  <section class="part" aria-labelledby="war-title">
+    <h2 class="wide" id="war-title" data-i18n="warTitle"></h2>
+    <p class="lede" data-i18n="warLede"></p>
+
+    <div class="chips" id="policies" role="group"></div>
+    <div class="chips small" id="wars" role="group"><span data-i18n="warPick"></span></div>
+
+    <div class="stage">
+      <canvas id="seats" role="img"></canvas>
+      <div class="transport">
+        <button type="button" id="play"><span class="glyph" aria-hidden="true"></span><span id="play-label"></span></button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" step="1">
+        <span id="clock">0,0 dtk</span>
+      </div>
+      <p class="legend">
+        <span><i class="l-human"></i><span data-i18n="lgHuman"></span></span>
+        <span><i class="l-bot"></i><span data-i18n="lgBot"></span></span>
+        <span><i class="l-empty"></i><span data-i18n="lgEmpty"></span></span>
+      </p>
+    </div>
+
+    <div class="readout" aria-live="polite">
+      <div><span class="lbl" data-i18n="mSold"></span><span class="big" id="m-sold">0</span></div>
+      <div><span class="lbl" data-i18n="mBot"></span><span class="big red" id="m-bot">0</span></div>
+      <div><span class="lbl" data-i18n="mHumanChal"></span><span class="big" id="m-hchal">0</span></div>
+      <div><span class="lbl" data-i18n="mBotChal"></span><span class="big" id="m-bchal">0</span></div>
+    </div>
+    <p class="story" id="war-story"></p>
+
+    <figure class="compare">
+      <h3 id="cmp-title"></h3>
+      <table>
+        <thead><tr><th scope="col" data-i18n="cPolicy"></th><th scope="col" data-i18n="cSeats"></th><th scope="col" class="r" data-i18n="cHumanChal"></th><th scope="col" class="r" data-i18n="cGotSeat"></th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+      <figcaption data-i18n="cmpCap"></figcaption>
+    </figure>
+  </section>
+
+  <section class="part" aria-labelledby="sess-title">
+    <h2 class="wide" id="sess-title" data-i18n="sessTitle"></h2>
+    <p class="lede" data-i18n="sessLede"></p>
+    <div class="chips" id="sessions" role="group"></div>
+
+    <p class="who" id="who"></p>
+    <svg id="timeline" role="img"></svg>
+    <div class="scores" id="scores"></div>
+
+    <div class="session-body">
+      <p id="s-story"></p>
+      <div>
+        <h3 data-i18n="featTitle"></h3>
+        <table class="feat"><tbody id="feat"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="lofo-title">
+    <h2 class="wide" id="lofo-title" data-i18n="lofoTitle"></h2>
+    <p class="lede" data-i18n="lofoLede"></p>
+    <div class="lofo" id="lofo"></div>
+    <p class="lofo-key"><span><i style="background:var(--ink)"></i><span data-i18n="lofoSeen"></span></span><span><i style="background:var(--red)"></i><span data-i18n="lofoUnseen"></span></span></p>
+    <p class="lede" data-i18n="lofoAfter"></p>
+  </section>
+
+  <section class="specs" aria-labelledby="spec-title">
+    <h2 class="wide" id="spec-title" data-i18n="specTitle"></h2>
+    <div class="spec-grid">
+      <dl>
+        <div><dt data-i18n="spSim"></dt><dd data-i18n="spSimVal"></dd></div>
+        <div><dt data-i18n="spPeople"></dt><dd data-i18n="spPeopleVal"></dd></div>
+        <div><dt data-i18n="spBots"></dt><dd data-i18n="spBotsVal"></dd></div>
+      </dl>
+      <dl>
+        <div><dt data-i18n="spModel"></dt><dd id="sp-model"></dd></div>
+        <div><dt data-i18n="spSplit"></dt><dd data-i18n="spSplitVal"></dd></div>
+        <div><dt data-i18n="spThr"></dt><dd id="sp-thr"></dd></div>
+      </dl>
+      <dl>
+        <div><dt data-i18n="spChal"></dt><dd data-i18n="spChalVal"></dd></div>
+        <div><dt data-i18n="spSpeed"></dt><dd data-i18n="spSpeedVal"></dd></div>
+        <div><dt data-i18n="spGen"></dt><dd><code>go run ./cmd/pages</code></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="foot"></span>
+    <a href="https://github.com/kocwng/saring" rel="noopener">github.com/kocwng/saring</a>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  "use strict";
+  const D = window.SARING;
+
+  /*
+  Semua teks dua bahasa. Kalimat yang memuat angka dari data memakai fungsi,
+  supaya angkanya selalu dari data.js dan tidak ditulis ulang tangan.
+  */
+  const T = {
+    id: {
+      repo: "Source di GitHub",
+      h1: "Siapa yang dapat kursi?",
+      lede: "Satu war tiket: sekitar 15 ribu fans dan beberapa ratus bot calo berebut 1.500 kursi yang habis dalam 8 detik. Saring menilai setiap request ambil kursi (Hold) dan menjawab dengan challenge kalau session-nya terlalu mirip bot. Semua di halaman ini diputar ulang dari simulator, karena aku tidak punya log war tiket sungguhan.",
+      warTitle: "Satu war, empat policy",
+      warLede: "War-nya sama persis di keempat policy: seed yang sama, orang yang sama, bot yang sama. Yang berbeda cuma siapa yang kena challenge. Di war secepat ini challenge sama dengan ban, karena kursinya sudah habis sebelum challenge selesai dijawab.",
+      warPick: "War uji",
+      pol: { none: "Tanpa proteksi", rules_broad: "Rules lebar", rules_strong: "Rules tegas", model: "Model" },
+      play: "Putar", pause: "Jeda", again: "Ulangi",
+      lgHuman: "Kursi ke orang", lgBot: "Kursi ke calo", lgEmpty: "Belum terjual",
+      stageLbl: "PANGGUNG", chalLbl: "Challenge", chalHuman: "orang", chalBot: "bot", soldOut: "habis",
+      mSold: "Kursi terjual", mBot: "Ke calo", mHumanChal: "Orang kena challenge", mBotChal: "Bot kena challenge",
+      story: {
+        none: (r) => `Kursi pertama terjual ${r.first} setelah buka, ke ${r.firstWho}. Di dua detik pertama ${r.early} kursi jatuh ke calo, karena tidak ada orang yang bisa klik secepat itu. Total ${r.botPct} kursi ke calo.`,
+        rules_broad: (r) => `Rules yang biasa ditulis orang: UA script atau headless, urutan header janggal, IP datacenter, lebih dari 15 request dalam 5 detik, atau Hold kurang dari 1 detik setelah peta kursi. Kursi calo turun ke ${r.botPct}, tapi ${r.hchal} orang ikut kena challenge, kebanyakan pengguna VPN dan yang klik-nya cepat.`,
+        rules_strong: (r) => `Cuma UA dan urutan header. Tidak ada orang yang kena, tapi yang tertangkap cuma bot paling polos. Bot farm dan mimic memakai browser sungguhan, jadi mereka lolos, dan ${r.botPct} kursi tetap ke calo.`,
+        model: (r) => `Model menilai perilaku session sampai detik itu: ritme klik, jarak dari peta kursi ke Hold, telemetry, jaringan. Kursi pertama baru terjual ${r.first} setelah buka, ke ${r.firstWho}. Kursi calo ${r.botPct}, dan ${r.hchal} orang kena challenge.`,
+      },
+      who: ["orang", "script", "headless", "farm", "mimic"],
+      cmpTitle: (w) => `Semua policy di war ${w}`,
+      cPolicy: "Policy", cSeats: "Kursi", cHumanChal: "Orang kena challenge", cGotSeat: "Orang dapat kursi",
+      toBots: "ke calo",
+      cmpCap: "Median enam war uji (11 sampai 16): tanpa proteksi 31,5% kursi ke calo, rules lebar 16,9% dengan 325 orang kena, rules tegas 23,9%, model 5,9% dengan 3 orang kena. War uji tidak pernah dipakai untuk training atau memilih threshold.",
+      sessTitle: "Enam session dari dekat",
+      sessLede: "Semuanya dari war 14 dengan policy model. Session-nya dipilih aturan tetap di cmd/pages, biasanya median dari semua kandidatnya, jadi bukan contoh yang dipilih tangan. Di bawahnya: semua request session itu, skor model di setiap Hold, dan sebagian feature yang dilihat model.",
+      sess: { fan: "Fans dapat kursi", fp: "Orang yang kena", auto_refresh: "Auto-refresh", cold: "Script dingin", farm: "Bot farm", mimic: "Mimic yang lolos" },
+      rows: ["Halaman", "Peta kursi", "Hold", "Challenge, checkout", "Telemetry"],
+      open: "buka", holdOk: "kursi", hold409: "409", holdChal: "challenge", holdGone: "habis",
+      holdAt: (t) => `Hold di ${t}`,
+      verdict: { ok: "dapat kursi", conflict: "409, bagian penuh", sold_out: "sudah habis", challenged: "challenge" },
+      thr: (v) => `threshold ${v}`,
+      whoLine: (s) => `${s.label} · ${s.ua} · jaringan ${s.asn} · ${s.al ? "ada Accept-Language" : "tanpa Accept-Language"} · ${s.hdr ? "header seperti browser" : "header janggal"}`,
+      asn: { residential: "rumah", mobile: "seluler", datacenter: "datacenter" },
+      persona: { fan_ready: "orang, fan_ready", auto_refresh: "orang, auto_refresh", script: "bot script", farm: "bot farm", mimic: "bot mimic" },
+      earlier: (s) => `mulai ${s} sebelum buka`,
+      featTitle: "Yang dilihat model di Hold terakhir",
+      f: {
+        since_seats: ["Peta kursi ke Hold", "jeda antara membuka peta kursi dan Hold"],
+        gap_mean: ["Jarak antar-klik", "rata-rata geometris"],
+        gap_spread: ["Sebaran jarak antar-klik", "makin kecil makin teratur"],
+        first_seen: ["Pertama terlihat", "relatif terhadap jam buka"],
+        pages: ["Halaman dibuka", ""],
+        req_5s: ["Request dalam 5 detik", ""],
+        mouse: ["Event mouse per detik", "dari telemetry"],
+        touch: ["Sentuhan per detik", "dari telemetry"],
+        net: ["Jaringan", ""],
+      },
+      before: (s) => `${s} sebelum buka`, after: (s) => `${s} sesudah buka`, none: "tidak ada",
+      story2: {
+        fan: "Fans biasa dari HP, menunggu hampir tiga menit sebelum war buka. Jarak antar-klik-nya tidak teratur, ada sentuhan layar di telemetry, dan dia memilih kursi 1,6 detik setelah peta kursi terbuka. Skornya jauh dari threshold, dan dia dapat kursi.",
+        fp: "Satu dari tiga orang di war ini yang kena challenge. Dia membuka 48 halaman dalam 100 detik, hampir semuanya refresh halaman event, dengan jarak yang cukup teratur, lalu Hold 1,5 detik setelah peta kursi terbuka. Bandingkan dengan bot farm: 47 halaman, 88 detik, ritme yang lebih rata lagi. Bagi model keduanya hampir sama. Dia menjawab challenge 7 detik kemudian, tapi waktu Hold lagi, kursinya sudah habis.",
+        auto_refresh: "Pakai extension yang me-refresh halaman tepat setiap 3 detik, jadi ritmenya mirip mesin. Model melihatnya dan memberi skor 0,80, tertinggi di antara pengguna auto-refresh yang dapat kursi di war ini. Tapi threshold dipasang di 0,1% orang pada data validasi, jadi orang seperti ini tetap lolos.",
+        cold: "Cookie baru dari python-requests di IP datacenter, tanpa Accept-Language, langsung POST Hold 0,3 detik setelah buka tanpa pernah membuka satu halaman pun. Di percobaan kedua, session seperti ini dapat skor 0,004, karena tidak ada bot di simulator yang melakukannya. Review independen menemukannya, dan sekarang skornya 1,0.",
+        farm: "Browser Safari sungguhan lewat proxy residensial, header rapi. Yang membuatnya ketahuan adalah ritme: 47 halaman dalam 88 detik, hampir semuanya refresh, dengan jarak yang terlalu rata. Operatornya menyerahkan challenge ke layanan solver, yang menjawab hampir 29 detik kemudian, jauh setelah kursi habis.",
+        mimic: "Bot yang sengaja meniru fans cepat: delay lognormal, gerakan mouse palsu, Chrome di jaringan rumah. Hold pertamanya kalah cepat (409), yang kedua dapat kursi. Kedua skornya jauh di bawah threshold. Di war uji model menangkap 39% session mimic. Yang ini termasuk 61% yang lolos.",
+      },
+      lofoTitle: "Bot yang belum pernah dilihat",
+      lofoLede: "Recall di atas diukur di war baru, tapi bot-nya dari keluarga yang sama dengan data training. Untuk melihat apa yang terjadi dengan jenis bot baru, aku melatih ulang model empat kali, setiap kali tanpa satu keluarga bot, lalu mengukur recall keluarga itu di war uji.",
+      lofoSeen: "Sudah pernah dilihat saat training", lofoUnseen: "Disembunyikan dari training",
+      lofoSessions: (n) => `${n} session di war uji`,
+      lofoAfter: "Bot yang kasar tetap tertangkap walau belum pernah dilihat, karena tingkah lakunya jauh dari orang mana pun. Bot yang meniru orang tidak. Model ini mengenali bot yang sudah pernah ia lihat, jadi di dunia nyata ia harus dilatih ulang terus dari kasus yang dikonfirmasi, dan tidak bisa jadi satu-satunya pertahanan.",
+      specTitle: "Cara mengukurnya",
+      spSim: "Simulator", spSimVal: "Event-driven dan deterministik. Satu war sekitar 1,2 juta request, selesai dalam 0,3 detik.",
+      spPeople: "Orang", spPeopleVal: "Lima persona: casual, fan_ready, auto_refresh, mobile_flaky, keyboard. Sebagian pakai VPN, NAT kampus, CGNAT seluler, atau adblock.",
+      spBots: "Bot", spBotsVal: "script, headless, farm (puluhan operator, setelan masing-masing), mimic (sengaja meniru fans cepat).",
+      spModel: "Model", spSplit: "Pembagian data", spSplitVal: "War 1 sampai 8 training, 9 dan 10 validasi, 11 sampai 16 uji.",
+      spThr: "Threshold",
+      modelVal: (n) => `HistGradientBoosting dari scikit-learn, ${n} tree, di-export ke Go. 26 feature per session.`,
+      thrVal: (v) => `${v}, dipilih supaya paling banyak 0,1% session orang di war validasi kena, lalu dikunci sebelum war uji dijalankan.`,
+      spChal: "Challenge", spChalVal: "Orang butuh beberapa detik, layanan solver calo 12 sampai 35 detik. Kursinya habis dalam 7 sampai 9 detik.",
+      spSpeed: "Biaya", spSpeedVal: "Keputusan per Hold 9 µs di p50 dan 14 µs di p99. Sebagai middleware HTTP 0,3 µs per request, tanpa alokasi.",
+      spGen: "Data halaman ini",
+      foot: "Ida Kusumawati · @kocwng",
+      dataAlt: (w, p) => `Peta 1.500 kursi di war ${w} dengan policy ${p}. Kursi terisi hitam untuk orang dan merah untuk calo, mengikuti urutan waktu penjualan.`,
+      tlAlt: "Garis waktu semua request session ini, dari halaman, peta kursi, Hold, sampai challenge dan checkout.",
+      sec: "dtk",
+    },
+    en: {
+      repo: "Source on GitHub",
+      h1: "Who gets the seats?",
+      lede: "One ticket war: about 15,000 fans and a few hundred scalper bots rushing 1,500 seats that sell out in eight seconds. Saring scores every request to take a seat (a Hold) and answers with a challenge when the session looks too much like a bot. Everything on this page is replayed from a simulator, because I don't have logs from a real ticket war.",
+      warTitle: "One war, four policies",
+      warLede: "The war is exactly the same under all four policies: the same seed, the same people, the same bots. The only difference is who gets challenged. In a sale this fast a challenge is as good as a ban, because the seats are gone before anyone finishes answering it.",
+      warPick: "Test war",
+      pol: { none: "No protection", rules_broad: "Broad rules", rules_strong: "Strict rules", model: "Model" },
+      play: "Play", pause: "Pause", again: "Replay",
+      lgHuman: "Seat to a person", lgBot: "Seat to a scalper", lgEmpty: "Not sold yet",
+      stageLbl: "STAGE", chalLbl: "Challenges", chalHuman: "people", chalBot: "bots", soldOut: "sold out",
+      mSold: "Seats sold", mBot: "To scalpers", mHumanChal: "People challenged", mBotChal: "Bots challenged",
+      story: {
+        none: (r) => `The first seat sells ${r.first} after opening, to ${r.firstWho}. In the first two seconds ${r.early} of seats go to scalpers, because nobody can click that fast. ${r.botPct} in total.`,
+        rules_broad: (r) => `The rules people usually write: script or headless user agents, odd header order, datacenter IPs, more than 15 requests in 5 seconds, or a Hold less than a second after the seat map. Scalpers drop to ${r.botPct}, but ${r.hchal} people get challenged too, mostly people on a VPN and people who click fast.`,
+        rules_strong: (r) => `Only user agents and header order. Nobody gets caught by mistake, but only the most naive bots get caught at all. Farm and mimic bots drive real browsers, so they pass, and ${r.botPct} of seats still go to scalpers.`,
+        model: (r) => `The model scores how the session has behaved up to that moment: click rhythm, the time from seat map to Hold, telemetry, network. The first seat sells ${r.first} after opening, to ${r.firstWho}. Scalpers get ${r.botPct}, and ${r.hchal} people are challenged.`,
+      },
+      who: ["a person", "a script", "a headless browser", "a farm bot", "a mimic bot"],
+      cmpTitle: (w) => `Every policy in war ${w}`,
+      cPolicy: "Policy", cSeats: "Seats", cHumanChal: "People challenged", cGotSeat: "People with a seat",
+      toBots: "to bots",
+      cmpCap: "Median of six test wars (11 to 16): no protection 31.5% of seats to scalpers, broad rules 16.9% with 325 people challenged, strict rules 23.9%, model 5.9% with 3 people challenged. The test wars were never used for training or for picking the threshold.",
+      sessTitle: "Six sessions up close",
+      sessLede: "All from war 14 under the model policy. The sessions are picked by fixed rules in cmd/pages, usually the median of all candidates, so they are not hand-picked. Below: every request of that session, the model's score at each Hold, and some of the features the model saw.",
+      sess: { fan: "Fan with a seat", fp: "Person caught", auto_refresh: "Auto-refresh", cold: "Cold script", farm: "Farm bot", mimic: "Mimic that got through" },
+      rows: ["Pages", "Seat map", "Hold", "Challenge, checkout", "Telemetry"],
+      open: "open", holdOk: "seat", hold409: "409", holdChal: "challenge", holdGone: "sold out",
+      holdAt: (t) => `Hold at ${t}`,
+      verdict: { ok: "got a seat", conflict: "409, section full", sold_out: "sold out", challenged: "challenged" },
+      thr: (v) => `threshold ${v}`,
+      whoLine: (s) => `${s.label} · ${s.ua} · ${s.asn} network · ${s.al ? "Accept-Language present" : "no Accept-Language"} · ${s.hdr ? "browser-like headers" : "odd headers"}`,
+      asn: { residential: "home", mobile: "mobile", datacenter: "datacenter" },
+      persona: { fan_ready: "person, fan_ready", auto_refresh: "person, auto_refresh", script: "script bot", farm: "farm bot", mimic: "mimic bot" },
+      earlier: (s) => `started ${s} before opening`,
+      featTitle: "What the model saw at the last Hold",
+      f: {
+        since_seats: ["Seat map to Hold", "time between opening the seat map and holding"],
+        gap_mean: ["Time between clicks", "geometric mean"],
+        gap_spread: ["Spread of time between clicks", "smaller means more regular"],
+        first_seen: ["First seen", "relative to opening"],
+        pages: ["Pages opened", ""],
+        req_5s: ["Requests in 5 seconds", ""],
+        mouse: ["Mouse events per second", "from telemetry"],
+        touch: ["Touches per second", "from telemetry"],
+        net: ["Network", ""],
+      },
+      before: (s) => `${s} before opening`, after: (s) => `${s} after opening`, none: "none",
+      story2: {
+        fan: "A regular fan on a phone, waiting almost three minutes before the sale opens. The time between clicks is irregular, telemetry shows screen touches, and the seat is picked 1.6 seconds after the seat map opens. The score is nowhere near the threshold, and the seat is theirs.",
+        fp: "One of three people challenged in this war. They opened 48 pages in 100 seconds, nearly all of them refreshes of the event page, at a fairly steady pace, then held a seat 1.5 seconds after the seat map opened. Compare the farm bot: 47 pages, 88 seconds, an even steadier rhythm. To the model the two look almost the same. They answered the challenge 7 seconds later, but by the time they tried again the seats were gone.",
+        auto_refresh: "Uses an extension that reloads the page exactly every 3 seconds, so the rhythm looks like a machine. The model notices and scores it 0.80, the highest among auto-refresh users who got a seat in this war. But the threshold sits at 0.1% of people on the validation data, so people like this still get through.",
+        cold: "A fresh cookie from python-requests on a datacenter IP, with no Accept-Language, posting a Hold 0.3 seconds after opening without ever loading a page. In the second attempt a session like this scored 0.004, because no bot in the simulator behaved that way. An independent review found it, and now it scores 1.0.",
+        farm: "A real Safari browser behind a residential proxy, with clean headers. What gives it away is the rhythm: 47 pages in 88 seconds, nearly all refreshes, spaced too evenly. The operator hands the challenge to a solver service, which answers almost 29 seconds later, long after the seats are gone.",
+        mimic: "A bot built to copy fast fans: lognormal delays, fake mouse movement, Chrome on a home network. Its first Hold loses the race (409), the second gets a seat. Both scores are far below the threshold. In the test wars the model catches 39% of mimic sessions. This one is in the 61% that get through.",
+      },
+      lofoTitle: "Bots it has never seen",
+      lofoLede: "The recall above is measured on new wars, but the bots come from the same families as the training data. To see what happens with a new kind of bot, I retrained the model four times, each time without one bot family, and measured that family's recall on the test wars.",
+      lofoSeen: "Seen in training", lofoUnseen: "Held out of training",
+      lofoSessions: (n) => `${n} sessions in the test wars`,
+      lofoAfter: "Crude bots are still caught without ever being seen, because nothing about them looks human. Bots that imitate people are not. The model recognizes bots it has already met, so in real life it has to be retrained from confirmed cases all the time, and it can never be the only defense.",
+      specTitle: "How it was measured",
+      spSim: "Simulator", spSimVal: "Event-driven and deterministic. One war is about 1.2 million requests and runs in 0.3 seconds.",
+      spPeople: "People", spPeopleVal: "Five personas: casual, fan_ready, auto_refresh, mobile_flaky, keyboard. Some use a VPN, campus NAT, mobile CGNAT or an ad blocker.",
+      spBots: "Bots", spBotsVal: "script, headless, farm (dozens of operators with their own settings), mimic (built to copy fast fans).",
+      spModel: "Model", spSplit: "Data split", spSplitVal: "Wars 1 to 8 for training, 9 and 10 for validation, 11 to 16 for test.",
+      spThr: "Threshold",
+      modelVal: (n) => `scikit-learn HistGradientBoosting, ${n} trees, exported to Go. 26 features per session.`,
+      thrVal: (v) => `${v}, chosen so at most 0.1% of people's sessions in the validation wars are challenged, then locked before the test wars run.`,
+      spChal: "Challenge", spChalVal: "People need a few seconds, scalpers' solver services 12 to 35 seconds. The seats sell out in 7 to 9 seconds.",
+      spSpeed: "Cost", spSpeedVal: "A decision per Hold takes 9 µs at p50 and 14 µs at p99. As HTTP middleware, 0.3 µs per request with no allocations.",
+      spGen: "Data on this page",
+      foot: "Ida Kusumawati · @kocwng",
+      dataAlt: (w, p) => `Map of 1,500 seats in war ${w} under ${p}. Seats fill black for people and red for scalpers, in the order they sold.`,
+      tlAlt: "Timeline of every request in this session, from pages and the seat map to Hold, challenge and checkout.",
+      sec: "s",
+    },
+  };
+
+  /*
+  Urutan pilihan bahasa: ?lang= di URL, pilihan terakhir di localStorage,
+  lalu bahasa browser. Link dari porto cukup menambah ?lang=en.
+  */
+  const LANGS = ["id", "en"];
+  function initialLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (LANGS.includes(q)) return q;
+    try { const s = localStorage.getItem("saring-lang"); if (LANGS.includes(s)) return s; } catch (e) { /* abaikan */ }
+    return (navigator.language || "").toLowerCase().startsWith("id") ? "id" : "en";
+  }
+  let lang = initialLang();
+  const t = () => T[lang];
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v, d = 0) => v.toLocaleString(lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (v) => fmt(v * 100, Number.isInteger(Math.round(v * 1000) / 10) ? 0 : 1) + "%";
+  const secs = (ms, d = 1) => {
+    if (Math.abs(ms) < 1000) return Math.round(ms) + " ms";
+    return fmt(ms / 1000, d) + " " + t().sec;
+  };
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Data ---------- */
+  function parseRun(r) {
+    let tt = 0;
+    const seats = r.seats ? r.seats.split(";").map((e) => {
+      const [dt, s, c] = e.split(",").map(Number);
+      tt += dt;
+      return { t: tt, s, c };
+    }) : [];
+    tt = 0;
+    const chal = r.chal ? r.chal.split(";").map((e) => {
+      const [dt, c] = e.split(",").map(Number);
+      tt += dt;
+      return { t: tt, c };
+    }) : [];
+    return { ...r, seatList: seats, chalList: chal };
+  }
+  const RUNS = {};
+  for (const w of D.wars) {
+    RUNS[w] = {};
+    for (const p of D.policies) RUNS[w][p] = parseRun(D.runs[w][p]);
+  }
+
+  /* ---------- Peta kursi ---------- */
+  let war = D.focus, pol = "none";
+  let playT = 0, playing = false, raf = null, lastFrame = 0;
+  const canvas = $("seats");
+  const ctx = canvas.getContext("2d");
+  const STOCK = 1500, SECTIONS = 20, PER = STOCK / SECTIONS;
+  let layout = null;
+
+  function duration() {
+    let m = 0;
+    for (const p of D.policies) m = Math.max(m, RUNS[war][p].soldOutMs);
+    return Math.ceil((m + 600) / 1000) * 1000;
+  }
+
+  /*
+  Bagian 0 paling dekat panggung dan paling diminati (bobot Zipf di
+  simulator), jadi bagian disusun baris demi baris menjauhi panggung.
+  Kursi di dalam satu bagian terisi dari baris depan.
+  */
+  function computeLayout() {
+    const w = canvas.clientWidth;
+    const perRow = w < 560 ? 4 : 5;
+    const rows = SECTIONS / perRow;
+    const cols = 15, srows = PER / cols;
+    const gapX = w < 560 ? 10 : 18;
+    const block = (w - gapX * (perRow - 1)) / perRow;
+    const cell = block / cols;
+    const blockH = cell * srows;
+    const gapY = w < 560 ? 10 : 14;
+    const stageH = 26, top = stageH + 16;
+    const seatsH = rows * blockH + (rows - 1) * gapY;
+    const stripTop = top + seatsH + 26, stripH = 54;
+    const h = stripTop + stripH + 22;
+    return { w, h, perRow, cols, cell, block, blockH, gapX, gapY, top, stageH, stripTop, stripH };
+  }
+
+  function resize() {
+    layout = computeLayout();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.style.height = layout.h + "px";
+    canvas.width = Math.round(layout.w * dpr);
+    canvas.height = Math.round(layout.h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function seatXY(section, idx) {
+    const L = layout;
+    const br = Math.floor(section / L.perRow), bc = section % L.perRow;
+    const x0 = bc * (L.block + L.gapX), y0 = L.top + br * (L.blockH + L.gapY);
+    const r = Math.floor(idx / L.cols), c = idx % L.cols;
+    return [x0 + c * L.cell, y0 + r * L.cell];
+  }
+
+  function draw() {
+    if (!layout) return;
+    const L = layout, run = RUNS[war][pol], dur = duration();
+    ctx.clearRect(0, 0, L.w, L.h);
+    ctx.font = "600 11px Archivo, Helvetica Neue, Arial, sans-serif";
+
+    // panggung
+    ctx.fillStyle = "#141414";
+    ctx.fillRect(L.w * 0.3, 0, L.w * 0.4, L.stageH);
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(t().stageLbl, L.w / 2, L.stageH / 2 + 1);
+
+    // kursi kosong
+    const pad = Math.max(0.6, L.cell * 0.14), sz = L.cell - pad;
+    ctx.fillStyle = "#e6e6e6";
+    for (let s = 0; s < SECTIONS; s++) {
+      for (let i = 0; i < PER; i++) {
+        const [x, y] = seatXY(s, i);
+        ctx.fillRect(x, y, sz, sz);
+      }
+    }
+    // kursi terjual sampai playT
+    const fill = new Array(SECTIONS).fill(0);
+    for (const e of run.seatList) {
+      if (e.t > playT) break;
+      const [x, y] = seatXY(e.s, fill[e.s]++);
+      ctx.fillStyle = e.c === 0 ? "#141414" : "#d22a1e";
+      ctx.fillRect(x, y, sz, sz);
+    }
+
+    // strip challenge: orang ke atas (merah), bot ke bawah (abu)
+    const y0 = L.stripTop + L.stripH / 2;
+    const X = (ms) => (ms / dur) * L.w;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#5e5e5e";
+    ctx.font = "600 11px Archivo, Helvetica Neue, Arial, sans-serif";
+    ctx.fillText(`${t().chalLbl}: ▲ ${t().chalHuman}  ▼ ${t().chalBot}`, 0, L.stripTop - 8);
+    ctx.fillStyle = "#dedede";
+    ctx.fillRect(0, y0, L.w, 1);
+    for (const e of run.chalList) {
+      if (e.t > playT) break;
+      const x = X(e.t);
+      if (e.c === 0) { ctx.fillStyle = "#d22a1e"; ctx.fillRect(x, y0 - 22, 1.5, 21); }
+      else { ctx.fillStyle = "#a8a8a8"; ctx.fillRect(x, y0 + 2, 1.5, 21); }
+    }
+    // sumbu waktu
+    ctx.fillStyle = "#5e5e5e";
+    ctx.font = "11px Archivo, Helvetica Neue, Arial, sans-serif";
+    for (let s = 0; s * 1000 <= dur; s += 2) {
+      const x = X(s * 1000);
+      ctx.fillRect(x, L.stripTop + L.stripH, 1, 5);
+      ctx.textAlign = s === 0 ? "left" : (s * 1000 === dur ? "right" : "center");
+      ctx.fillText(s + " " + t().sec, x, L.stripTop + L.stripH + 17);
+    }
+    // habis
+    if (run.soldOutMs && playT >= run.soldOutMs) {
+      const x = X(run.soldOutMs);
+      ctx.fillStyle = "#141414";
+      ctx.fillRect(x, L.stripTop - 2, 1, L.stripH + 4);
+      ctx.textAlign = x > L.w - 60 ? "right" : "left";
+      ctx.fillText(t().soldOut, x + (x > L.w - 60 ? -4 : 4), L.stripTop + 9);
+    }
+    // playhead
+    ctx.fillStyle = "rgba(20,20,20,0.35)";
+    ctx.fillRect(X(playT), L.stripTop, 1, L.stripH);
+
+    updateReadout();
+  }
+
+  function updateReadout() {
+    const run = RUNS[war][pol];
+    let sold = 0, bot = 0, hc = 0, bc = 0;
+    for (const e of run.seatList) { if (e.t > playT) break; sold++; if (e.c) bot++; }
+    for (const e of run.chalList) { if (e.t > playT) break; if (e.c) bc++; else hc++; }
+    $("m-sold").textContent = fmt(sold);
+    $("m-bot").textContent = sold ? pct(bot / sold) : "–";
+    $("m-hchal").textContent = fmt(hc);
+    $("m-hchal").classList.toggle("red", hc > 0);
+    $("m-bchal").textContent = fmt(bc);
+    $("clock").textContent = fmt(playT / 1000, 1) + " " + t().sec;
+    $("scrub").value = Math.round((playT / duration()) * 1000);
+  }
+
+  function tick(now) {
+    if (!playing) return;
+    const dt = lastFrame ? now - lastFrame : 0;
+    lastFrame = now;
+    playT = Math.min(duration(), playT + dt);
+    draw();
+    if (playT >= duration()) { stop(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (playT >= duration()) playT = 0;
+    if (reduced) { playT = duration(); draw(); updatePlay(); return; }
+    playing = true; lastFrame = 0;
+    updatePlay();
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing = false;
+    cancelAnimationFrame(raf);
+    updatePlay();
+  }
+  function updatePlay() {
+    const b = $("play");
+    b.classList.toggle("playing", playing);
+    $("play-label").textContent = playing ? t().pause : (playT >= duration() ? t().again : t().play);
+  }
+  $("play").onclick = () => (playing ? stop() : start());
+  $("scrub").oninput = (e) => {
+    stop();
+    playT = (Number(e.target.value) / 1000) * duration();
+    draw();
+    updatePlay();
+  };
+
+  function storyVars() {
+    const run = RUNS[war][pol];
+    const first = run.seatList[0];
+    let early = 0, earlyBot = 0;
+    for (const e of run.seatList) { if (e.t >= 2000) break; early++; if (e.c) earlyBot++; }
+    return {
+      first: secs(first.t), firstWho: t().who[first.c],
+      early: pct(early ? earlyBot / early : 0),
+      botPct: pct(run.seatsBot / (run.seatsBot + run.seatsHuman)),
+      hchal: fmt(run.humansChallenged),
+    };
+  }
+
+  function renderWar() {
+    const pbox = $("policies");
+    pbox.textContent = "";
+    for (const p of D.policies) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = t().pol[p];
+      b.setAttribute("aria-pressed", String(p === pol));
+      b.onclick = () => selectPolicy(p);
+      pbox.append(b);
+    }
+    const wbox = $("wars");
+    wbox.querySelectorAll("button").forEach((b) => b.remove());
+    for (const w of D.wars) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = String(w);
+      b.setAttribute("aria-pressed", String(w === war));
+      b.onclick = () => { war = w; selectPolicy(pol); };
+      wbox.append(b);
+    }
+    $("war-story").textContent = t().story[pol](storyVars());
+    canvas.setAttribute("aria-label", t().dataAlt(war, t().pol[pol]));
+    renderCompare();
+  }
+
+  function renderCompare() {
+    $("cmp-title").textContent = t().cmpTitle(war);
+    const body = $("cmp");
+    body.textContent = "";
+    for (const p of D.policies) {
+      const r = RUNS[war][p];
+      const share = r.seatsBot / (r.seatsBot + r.seatsHuman);
+      const tr = document.createElement("tr");
+      if (p === pol) tr.className = "on";
+      tr.tabIndex = 0;
+      tr.innerHTML =
+        `<td class="name">${t().pol[p]}</td>` +
+        `<td class="barcell"><span class="sbar"><i class="h" style="width:${(100 - share * 100).toFixed(2)}%"></i><i class="b" style="width:${(share * 100).toFixed(2)}%"></i></span>` +
+        `<span class="spct"><b${p === "none" ? ' class="red"' : ""}>${pct(share)}</b> ${t().toBots}</span></td>` +
+        `<td class="r${r.humansChallenged > 0 ? " red" : ""}" data-label="${t().cHumanChal}">${fmt(r.humansChallenged)}</td>` +
+        `<td class="r" data-label="${t().cGotSeat}">${fmt(r.humansGotSeat)}</td>`;
+      tr.onclick = () => selectPolicy(p);
+      tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPolicy(p); } };
+      body.append(tr);
+    }
+  }
+
+  function selectPolicy(p) {
+    pol = p;
+    stop();
+    playT = 0;
+    renderWar();
+    draw();
+    start();
+  }
+
+  /* ---------- Satu session ---------- */
+  const SESS = D.sessions.map((s) => ({
+    ...s,
+    reqs: s.req.split(";").map((e) => { const [tt, r, st] = e.split(",").map(Number); return { t: tt, r, st }; }),
+  }));
+  let sessKey = "fp";
+  const ROUTE_ROW = { 0: 0, 2: 0, 3: 1, 5: 2, 6: 3, 7: 3, 4: 4 }; // asset (1) tidak digambar
+  const STATUS = ["ok", "conflict", "sold_out", "challenged"];
+
+  function renderSessionChips() {
+    const box = $("sessions");
+    box.textContent = "";
+    for (const s of SESS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = t().sess[s.key];
+      b.setAttribute("aria-pressed", String(s.key === sessKey));
+      b.onclick = () => { sessKey = s.key; renderSession(); };
+      box.append(b);
+    }
+  }
+
+  function svgEl(tag, attrs, text) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function renderSession() {
+    renderSessionChips();
+    const s = SESS.find((x) => x.key === sessKey);
+    const isHuman = s.family === "human";
+    const label = t().persona[s.persona] || s.persona;
+    const first = s.reqs[0].t;
+    let who = t().whoLine({ label, ua: s.ua, asn: t().asn[s.asn], al: s.acceptLanguage, hdr: s.browserHeaders });
+    if (first < 0) who += " · " + t().earlier(secs(-first, 0));
+    $("who").innerHTML = who.replace(label, `<b>${label}</b>`);
+
+    // jendela waktu: sampai 40 detik sebelum Hold pertama, sampai 3 detik setelah Hold terakhir
+    const holds = s.reqs.filter((q) => q.r === 5);
+    const lastHold = holds[holds.length - 1].t, firstHold = holds[0].t;
+    const t0 = Math.max(first, firstHold - 40000) - 1000, t1 = lastHold + 3000;
+    const svg = $("timeline");
+    svg.textContent = "";
+    const W = svg.clientWidth || 900, labW = W < 560 ? 116 : 132, rowH = 30, top = 22;
+    const H = top + rowH * 5 + 30;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("height", H);
+    svg.setAttribute("aria-label", t().tlAlt);
+    const X = (ms) => labW + ((ms - t0) / (t1 - t0)) * (W - labW - 8);
+
+    t().rows.forEach((name, i) => {
+      const y = top + i * rowH + rowH / 2;
+      svg.append(svgEl("line", { x1: labW, x2: W - 8, y1: y, y2: y, stroke: "#ececec" }));
+      svg.append(svgEl("text", { x: 0, y: y + 4, class: "row-label" }, name));
+    });
+    // jam buka dan habis
+    const marks = [[0, t().open]];
+    const so = RUNS[D.focus].model.soldOutMs;
+    if (so > t0 && so < t1) marks.push([so, t().holdGone]);
+    /* "buka" di bawah grafik, "habis" di atas, supaya tidak bertabrakan kalau jaraknya dekat. */
+    marks.forEach(([ms, name], i) => {
+      if (ms < t0 || ms > t1) return;
+      const x = X(ms);
+      svg.append(svgEl("line", { x1: x, x2: x, y1: top - 10, y2: top + rowH * 5, stroke: "#141414", "stroke-dasharray": "3 3" }));
+      const end = x > W - 70;
+      const ly = i === 0 ? top + rowH * 5 + 14 : top - 12;
+      svg.append(svgEl("text", { x: end ? x - 4 : x + 4, y: ly, fill: "#141414", "text-anchor": end ? "end" : "start" }, name));
+    });
+    // sumbu
+    const span = (t1 - t0) / 1000;
+    const step = span > 60 ? 20 : span > 24 ? 10 : span > 8 ? 5 : 1;
+    for (let sec = Math.ceil(t0 / 1000 / step) * step; sec * 1000 <= t1; sec += step) {
+      const x = X(sec * 1000);
+      if (x - labW < 18 || sec === 0) continue;
+      svg.append(svgEl("text", { x, y: top + rowH * 5 + 28, "text-anchor": "middle" }, (sec > 0 ? "+" : "") + sec + " " + t().sec));
+    }
+    // request; label Hold selang-seling di atas dan di bawah supaya Hold yang berdekatan tidak bertumpuk
+    let holdN = 0;
+    for (const q of s.reqs) {
+      if (q.t < t0 || q.t > t1 || !(q.r in ROUTE_ROW)) continue;
+      const row = ROUTE_ROW[q.r], y = top + row * rowH + rowH / 2, x = X(q.t);
+      if (q.r === 4) {
+        svg.append(svgEl("rect", { x: x - 0.75, y: y - 6, width: 1.5, height: 12, fill: "#a8a8a8" }));
+      } else if (q.r === 5) {
+        const st = STATUS[q.st];
+        const wrong = (st === "challenged" && isHuman) || (st === "ok" && !isHuman);
+        svg.append(svgEl("rect", { x: x - 6, y: y - 6, width: 12, height: 12, fill: wrong ? "#d22a1e" : "#141414" }));
+        const lbl = { ok: t().holdOk, conflict: t().hold409, sold_out: t().holdGone, challenged: t().holdChal }[st];
+        const anchor = x > W - 40 ? "end" : "middle";
+        const ly = holdN++ % 2 === 0 ? y - 10 : y + 19;
+        svg.append(svgEl("text", { x: anchor === "end" ? x + 6 : x, y: ly, "text-anchor": anchor, fill: wrong ? "#d22a1e" : "#141414" }, lbl));
+      } else {
+        svg.append(svgEl("circle", { cx: x, cy: y, r: 3.6, fill: "#141414" }));
+      }
+    }
+
+    // skor tiap Hold
+    const box = $("scores");
+    box.textContent = "";
+    const thr = D.threshold;
+    for (const h of s.holds) {
+      const st = h.status;
+      const wrong = (st === "challenged" && isHuman) || (st === "ok" && !isHuman);
+      const row = document.createElement("div");
+      row.className = "score-row";
+      row.innerHTML =
+        `<span class="when">${t().holdAt(secs(h.t))}<br><b class="${wrong ? "red" : ""}">${t().verdict[st] || st}</b></span>` +
+        `<span class="track"><span class="fill" style="width:${(h.score * 100).toFixed(2)}%"></span><span class="thr" style="left:calc(${(thr * 100).toFixed(2)}% - 1px)" data-label="${t().thr(fmt(thr, 3))}"></span></span>` +
+        `<span class="val">${fmt(h.score, 3)}</span>`;
+      box.append(row);
+    }
+
+    // feature di Hold terakhir
+    const x = s.holds[s.holds.length - 1].x;
+    const f = t().f;
+    const ms = (logv) => (logv == null ? t().none : secs(Math.expm1(logv)));
+    const rowsF = [
+      ["since_seats", ms(x.since_seats_log)],
+      ["gap_mean", ms(x.gap_log_mean)],
+      ["gap_spread", x.gap_log_std == null ? t().none : "×" + fmt(Math.exp(x.gap_log_std), 1)],
+      ["first_seen", x.first_seen_s < 0 ? t().before(secs(-x.first_seen_s * 1000, 0)) : t().after(secs(x.first_seen_s * 1000))],
+      ["pages", fmt(x.pages)],
+      ["req_5s", fmt(x.req_5s)],
+      ["mouse", fmt(x.mouse_per_s, 2)],
+      ["touch", fmt(x.touch_per_s, 2)],
+      ["net", t().asn[s.asn]],
+    ];
+    const fb = $("feat");
+    fb.textContent = "";
+    for (const [k, v] of rowsF) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${f[k][0]}${f[k][1] ? `<small>${f[k][1]}</small>` : ""}</td><td>${v}</td>`;
+      fb.append(tr);
+    }
+    $("s-story").textContent = t().story2[s.key];
+  }
+
+  /* ---------- Leave-one-family-out ---------- */
+  function renderLofo() {
+    const box = $("lofo");
+    box.textContent = "";
+    for (const r of D.lofo) {
+      const row = document.createElement("div");
+      row.className = "lofo-row";
+      const ok = r.recall_unseen >= 0.5;
+      row.innerHTML =
+        `<span class="fam">${r.family}</span>` +
+        `<span class="lofo-bar"><span class="t"><i style="width:${(r.recall_full_model * 100).toFixed(1)}%"></i></span><b>${pct(r.recall_full_model)}</b></span>` +
+        `<span class="lofo-bar unseen${ok ? " ok" : ""}"><span class="t"><i style="width:${(r.recall_unseen * 100).toFixed(1)}%"></i></span><b${ok ? "" : ' style="color:var(--red)"'}>${pct(r.recall_unseen)}</b><small>${t().lofoSessions(fmt(r.test_sessions))}</small></span>`;
+      box.append(row);
+    }
+  }
+
+  /* ---------- Bahasa ---------- */
+  function applyLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const v = t()[el.dataset.i18n];
+      if (typeof v === "string") el.textContent = v;
+    });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    $("sp-model").textContent = t().modelVal(D.trees);
+    $("sp-thr").textContent = t().thrVal(fmt(D.threshold, 4));
+    renderWar();
+    draw();
+    updatePlay();
+    renderSession();
+    renderLofo();
+  }
+  document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => {
+    try { localStorage.setItem("saring-lang", b.dataset.lang); } catch (e) { /* abaikan */ }
+    const u = new URL(location.href);
+    u.searchParams.set("lang", b.dataset.lang);
+    history.replaceState(null, "", u);
+    applyLang(b.dataset.lang);
+  }));
+
+  let rt = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { resize(); renderSession(); }, 120);
+  });
+
+  applyLang(lang);
+  resize();
+
+  /* Putar otomatis begitu peta kursi terlihat, sekali saja. */
+  const io = new IntersectionObserver((ents) => {
+    if (ents.some((e) => e.isIntersecting)) { io.disconnect(); if (!playing && playT === 0) start(); }
+  }, { threshold: 0.4 });
+  io.observe(canvas);
+})();
+</script>
+</body>
+</html>

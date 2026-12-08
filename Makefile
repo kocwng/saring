@@ -1,4 +1,4 @@
-.PHONY: test test-race data train wars wars-slow bench site loadgen http-bench all
+.PHONY: test test-race data train wars wars-slow bench site loadgen http-bench pages all
 
 WARS_TRAIN ?= 1-16
 WARS_TEST  ?= 11-16
@@ -36,5 +36,8 @@ loadgen:           ## Build bin/site dan bin/loadgen
 http-bench: loadgen ## Biaya middleware (go test -bench), throughput HTTP per policy, dan cek end-to-end; sekitar 4 menit
 	go test -run xxx -bench BenchmarkMiddleware -benchmem -count 5 ./internal/httpmw | tee results/httpmw-bench.txt
 	bin/loadgen -mode bench -site bin/site -model model/model.json -gobench results/httpmw-bench.txt -out results/http-bench.json
+
+pages:             ## Tulis docs/data.js untuk halaman replay di GitHub Pages
+	go run ./cmd/pages -model model/model.json -out docs/data.js
 
 all: train wars wars-slow test
