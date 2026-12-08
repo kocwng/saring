@@ -1,0 +1,26 @@
+goos: darwin
+goarch: arm64
+pkg: saring/internal/httpmw
+cpu: Apple M2
+BenchmarkMiddleware/bare-8         	25654958	        41.49 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/bare-8         	35253974	        33.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/bare-8         	37858837	        31.47 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/bare-8         	38588196	        31.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/bare-8         	33515962	        29.96 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/none-8         	 4472466	       270.6 ns/op	         0 hold-p50-ns	       127.0 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/none-8         	 4471122	       268.5 ns/op	         0 hold-p50-ns	        63.00 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/none-8         	 4461102	       275.1 ns/op	         0 hold-p50-ns	       127.0 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/none-8         	 4113424	       291.9 ns/op	         0 hold-p50-ns	       127.0 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/none-8         	 4431818	       273.9 ns/op	         0 hold-p50-ns	       127.0 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/rules-8        	 3449586	       329.7 ns/op	       255.0 hold-p50-ns	      1023 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/rules-8        	 3673675	       325.6 ns/op	       255.0 hold-p50-ns	      1023 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/rules-8        	 3672469	       323.6 ns/op	       255.0 hold-p50-ns	      1023 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/rules-8        	 3694315	       321.9 ns/op	       255.0 hold-p50-ns	       511.0 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/rules-8        	 3695533	       324.1 ns/op	       255.0 hold-p50-ns	       511.0 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/model-8        	 3682564	       349.3 ns/op	      4095 hold-p50-ns	     32767 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/model-8        	 3665398	       325.8 ns/op	      4095 hold-p50-ns	     16383 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/model-8        	 3671182	       329.9 ns/op	      4095 hold-p50-ns	     16383 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/model-8        	 3683906	       324.5 ns/op	      4095 hold-p50-ns	     16383 hold-p99-ns	       0 B/op	       0 allocs/op
+BenchmarkMiddleware/model-8        	 3658251	       324.8 ns/op	      4095 hold-p50-ns	     16383 hold-p99-ns	       0 B/op	       0 allocs/op
+PASS
+ok  	saring/internal/httpmw	24.534s

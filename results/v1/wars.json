@@ -1,0 +1,2304 @@
+{
+  "model_threshold": 0.003575055742213607,
+  "model_trees": 303,
+  "runs": [
+    {
+      "policy": "none",
+      "war": 11,
+      "outcome": {
+        "seed": 11,
+        "stock": 1500,
+        "requests": 1460323,
+        "routes": {
+          "asset": 535432,
+          "beacon": 625029,
+          "challenge": 0,
+          "checkout": 1500,
+          "event": 262203,
+          "hold": 8301,
+          "landing": 17495,
+          "seats": 10363
+        },
+        "sold_out": true,
+        "sold_out_ms": 7003,
+        "seats_human": 1035,
+        "seats_bot": 465,
+        "seats_unsold": 0,
+        "humans": 16980,
+        "humans_attempted": 5618,
+        "humans_got_seat": 1035,
+        "human_sessions_challenged": 0,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 0,
+        "holds_human": 6839,
+        "holds_human_challenged": 0,
+        "bot_operators": 762,
+        "bot_sessions": 906,
+        "bot_sessions_challenged": 0,
+        "holds_bot": 1462,
+        "holds_bot_challenged": 0,
+        "holds_challenged": 0,
+        "personas": {
+          "auto_refresh": {
+            "persons": 657,
+            "attempted": 535,
+            "got_seat": 67,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 597,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 8722,
+            "attempted": 529,
+            "got_seat": 4,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 529,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 4504,
+            "attempted": 4345,
+            "got_seat": 963,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 5481,
+            "holds_challenged": 0
+          },
+          "keyboard": {
+            "persons": 864,
+            "attempted": 52,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 52,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2233,
+            "attempted": 157,
+            "got_seat": 1,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 180,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 555,
+            "sessions": 555,
+            "sessions_challenged": 0,
+            "holds": 826,
+            "holds_challenged": 0,
+            "seats": 270
+          },
+          "headless": {
+            "operators": 26,
+            "sessions": 65,
+            "sessions_challenged": 0,
+            "holds": 182,
+            "holds_challenged": 0,
+            "seats": 48
+          },
+          "mimic": {
+            "operators": 165,
+            "sessions": 165,
+            "sessions_challenged": 0,
+            "holds": 191,
+            "holds_challenged": 0,
+            "seats": 37
+          },
+          "script": {
+            "operators": 16,
+            "sessions": 121,
+            "sessions_challenged": 0,
+            "holds": 263,
+            "holds_challenged": 0,
+            "seats": 110
+          }
+        }
+      },
+      "wall_ms": 327.877,
+      "hold_check_ns": {
+        "p50": 0,
+        "p99": 42,
+        "max": 17000
+      }
+    },
+    {
+      "policy": "rules",
+      "war": 11,
+      "outcome": {
+        "seed": 11,
+        "stock": 1500,
+        "requests": 1469107,
+        "routes": {
+          "asset": 538547,
+          "beacon": 627799,
+          "challenge": 438,
+          "checkout": 1500,
+          "event": 262739,
+          "hold": 9488,
+          "landing": 17495,
+          "seats": 11101
+        },
+        "sold_out": true,
+        "sold_out_ms": 7957,
+        "seats_human": 1212,
+        "seats_bot": 288,
+        "seats_unsold": 0,
+        "humans": 16980,
+        "humans_attempted": 5865,
+        "humans_got_seat": 1212,
+        "human_sessions_challenged": 296,
+        "humans_gave_up_challenge": 7,
+        "humans_challenged_no_seat": 287,
+        "holds_human": 7642,
+        "holds_human_challenged": 296,
+        "bot_operators": 762,
+        "bot_sessions": 1463,
+        "bot_sessions_challenged": 830,
+        "holds_bot": 1846,
+        "holds_bot_challenged": 830,
+        "holds_challenged": 1126,
+        "personas": {
+          "auto_refresh": {
+            "persons": 657,
+            "attempted": 575,
+            "got_seat": 84,
+            "challenged": 18,
+            "gave_up": 0,
+            "holds": 687,
+            "holds_challenged": 18
+          },
+          "casual": {
+            "persons": 8722,
+            "attempted": 668,
+            "got_seat": 9,
+            "challenged": 2,
+            "gave_up": 0,
+            "holds": 672,
+            "holds_challenged": 2
+          },
+          "fan_ready": {
+            "persons": 4504,
+            "attempted": 4356,
+            "got_seat": 1118,
+            "challenged": 276,
+            "gave_up": 7,
+            "holds": 5989,
+            "holds_challenged": 276
+          },
+          "keyboard": {
+            "persons": 864,
+            "attempted": 71,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 71,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2233,
+            "attempted": 195,
+            "got_seat": 1,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 223,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 555,
+            "sessions": 555,
+            "sessions_challenged": 90,
+            "holds": 913,
+            "holds_challenged": 90,
+            "seats": 273
+          },
+          "headless": {
+            "operators": 26,
+            "sessions": 234,
+            "sessions_challenged": 208,
+            "holds": 209,
+            "holds_challenged": 208,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 165,
+            "sessions": 165,
+            "sessions_challenged": 52,
+            "holds": 244,
+            "holds_challenged": 52,
+            "seats": 15
+          },
+          "script": {
+            "operators": 16,
+            "sessions": 509,
+            "sessions_challenged": 480,
+            "holds": 480,
+            "holds_challenged": 480,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 400.394,
+      "hold_check_ns": {
+        "p50": 166,
+        "p99": 333,
+        "max": 1291
+      },
+      "rules_fired": {
+        "asn_datacenter": 649,
+        "odd_headers": 480,
+        "req_5s_gt_15": 267,
+        "since_seats_lt_1s": 890,
+        "total": 1195,
+        "ua_script_or_headless": 394
+      }
+    },
+    {
+      "policy": "model",
+      "war": 11,
+      "outcome": {
+        "seed": 11,
+        "stock": 1500,
+        "requests": 1475194,
+        "routes": {
+          "asset": 539617,
+          "beacon": 631885,
+          "challenge": 686,
+          "checkout": 1500,
+          "event": 262764,
+          "hold": 9971,
+          "landing": 17495,
+          "seats": 11276
+        },
+        "sold_out": true,
+        "sold_out_ms": 8547,
+        "seats_human": 1500,
+        "seats_bot": 0,
+        "seats_unsold": 0,
+        "humans": 16980,
+        "humans_attempted": 5984,
+        "humans_got_seat": 1500,
+        "human_sessions_challenged": 2,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 2,
+        "holds_human": 7859,
+        "holds_human_challenged": 2,
+        "bot_operators": 762,
+        "bot_sessions": 1478,
+        "bot_sessions_challenged": 1387,
+        "holds_bot": 2112,
+        "holds_bot_challenged": 1387,
+        "holds_challenged": 1389,
+        "personas": {
+          "auto_refresh": {
+            "persons": 657,
+            "attempted": 589,
+            "got_seat": 108,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 725,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 8722,
+            "attempted": 737,
+            "got_seat": 15,
+            "challenged": 1,
+            "gave_up": 0,
+            "holds": 742,
+            "holds_challenged": 1
+          },
+          "fan_ready": {
+            "persons": 4504,
+            "attempted": 4362,
+            "got_seat": 1375,
+            "challenged": 1,
+            "gave_up": 0,
+            "holds": 6064,
+            "holds_challenged": 1
+          },
+          "keyboard": {
+            "persons": 864,
+            "attempted": 77,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 77,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2233,
+            "attempted": 219,
+            "got_seat": 2,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 251,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 555,
+            "sessions": 555,
+            "sessions_challenged": 555,
+            "holds": 1110,
+            "holds_challenged": 555,
+            "seats": 0
+          },
+          "headless": {
+            "operators": 26,
+            "sessions": 249,
+            "sessions_challenged": 223,
+            "holds": 231,
+            "holds_challenged": 223,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 165,
+            "sessions": 165,
+            "sessions_challenged": 129,
+            "holds": 291,
+            "holds_challenged": 129,
+            "seats": 0
+          },
+          "script": {
+            "operators": 16,
+            "sessions": 509,
+            "sessions_challenged": 480,
+            "holds": 480,
+            "holds_challenged": 480,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 430.538,
+      "hold_check_ns": {
+        "p50": 3584,
+        "p99": 8333,
+        "max": 55541
+      }
+    },
+    {
+      "policy": "none",
+      "war": 12,
+      "outcome": {
+        "seed": 12,
+        "stock": 1500,
+        "requests": 1362757,
+        "routes": {
+          "asset": 488727,
+          "beacon": 595319,
+          "challenge": 0,
+          "checkout": 1498,
+          "event": 242829,
+          "hold": 7976,
+          "landing": 16462,
+          "seats": 9946
+        },
+        "sold_out": true,
+        "sold_out_ms": 7851,
+        "seats_human": 1125,
+        "seats_bot": 375,
+        "seats_unsold": 0,
+        "humans": 15912,
+        "humans_attempted": 5441,
+        "humans_got_seat": 1125,
+        "human_sessions_challenged": 0,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 0,
+        "holds_human": 6933,
+        "holds_human_challenged": 0,
+        "bot_operators": 509,
+        "bot_sessions": 637,
+        "bot_sessions_challenged": 0,
+        "holds_bot": 1043,
+        "holds_bot_challenged": 0,
+        "holds_challenged": 0,
+        "personas": {
+          "auto_refresh": {
+            "persons": 748,
+            "attempted": 642,
+            "got_seat": 101,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 768,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 7215,
+            "attempted": 592,
+            "got_seat": 4,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 597,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 4025,
+            "attempted": 3895,
+            "got_seat": 1018,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 5216,
+            "holds_challenged": 0
+          },
+          "keyboard": {
+            "persons": 942,
+            "attempted": 67,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 67,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2982,
+            "attempted": 245,
+            "got_seat": 2,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 285,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 367,
+            "sessions": 367,
+            "sessions_challenged": 0,
+            "holds": 573,
+            "holds_challenged": 0,
+            "seats": 208
+          },
+          "headless": {
+            "operators": 13,
+            "sessions": 33,
+            "sessions_challenged": 0,
+            "holds": 108,
+            "holds_challenged": 0,
+            "seats": 25
+          },
+          "mimic": {
+            "operators": 112,
+            "sessions": 112,
+            "sessions_challenged": 0,
+            "holds": 146,
+            "holds_challenged": 0,
+            "seats": 27
+          },
+          "script": {
+            "operators": 17,
+            "sessions": 125,
+            "sessions_challenged": 0,
+            "holds": 216,
+            "holds_challenged": 0,
+            "seats": 115
+          }
+        }
+      },
+      "wall_ms": 305.318,
+      "hold_check_ns": {
+        "p50": 0,
+        "p99": 42,
+        "max": 166
+      }
+    },
+    {
+      "policy": "rules",
+      "war": 12,
+      "outcome": {
+        "seed": 12,
+        "stock": 1500,
+        "requests": 1369657,
+        "routes": {
+          "asset": 490635,
+          "beacon": 597778,
+          "challenge": 362,
+          "checkout": 1501,
+          "event": 243312,
+          "hold": 9004,
+          "landing": 16462,
+          "seats": 10603
+        },
+        "sold_out": true,
+        "sold_out_ms": 8770,
+        "seats_human": 1299,
+        "seats_bot": 201,
+        "seats_unsold": 0,
+        "humans": 15912,
+        "humans_attempted": 5670,
+        "humans_got_seat": 1299,
+        "human_sessions_challenged": 251,
+        "humans_gave_up_challenge": 9,
+        "humans_challenged_no_seat": 242,
+        "holds_human": 7587,
+        "holds_human_challenged": 251,
+        "bot_operators": 509,
+        "bot_sessions": 1151,
+        "bot_sessions_challenged": 734,
+        "holds_bot": 1417,
+        "holds_bot_challenged": 734,
+        "holds_challenged": 985,
+        "personas": {
+          "auto_refresh": {
+            "persons": 748,
+            "attempted": 672,
+            "got_seat": 124,
+            "challenged": 19,
+            "gave_up": 1,
+            "holds": 852,
+            "holds_challenged": 19
+          },
+          "casual": {
+            "persons": 7215,
+            "attempted": 723,
+            "got_seat": 4,
+            "challenged": 1,
+            "gave_up": 0,
+            "holds": 731,
+            "holds_challenged": 1
+          },
+          "fan_ready": {
+            "persons": 4025,
+            "attempted": 3899,
+            "got_seat": 1168,
+            "challenged": 231,
+            "gave_up": 8,
+            "holds": 5577,
+            "holds_challenged": 231
+          },
+          "keyboard": {
+            "persons": 942,
+            "attempted": 88,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 88,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2982,
+            "attempted": 288,
+            "got_seat": 3,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 339,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 367,
+            "sessions": 367,
+            "sessions_challenged": 73,
+            "holds": 617,
+            "holds_challenged": 73,
+            "seats": 191
+          },
+          "headless": {
+            "operators": 13,
+            "sessions": 126,
+            "sessions_challenged": 113,
+            "holds": 117,
+            "holds_challenged": 113,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 112,
+            "sessions": 112,
+            "sessions_challenged": 38,
+            "holds": 173,
+            "holds_challenged": 38,
+            "seats": 10
+          },
+          "script": {
+            "operators": 17,
+            "sessions": 546,
+            "sessions_challenged": 510,
+            "holds": 510,
+            "holds_challenged": 510,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 360.101,
+      "hold_check_ns": {
+        "p50": 166,
+        "p99": 292,
+        "max": 1916
+      },
+      "rules_fired": {
+        "asn_datacenter": 670,
+        "odd_headers": 510,
+        "req_5s_gt_15": 182,
+        "since_seats_lt_1s": 795,
+        "total": 1052,
+        "ua_script_or_headless": 255
+      }
+    },
+    {
+      "policy": "model",
+      "war": 12,
+      "outcome": {
+        "seed": 12,
+        "stock": 1500,
+        "requests": 1372493,
+        "routes": {
+          "asset": 490736,
+          "beacon": 600268,
+          "challenge": 464,
+          "checkout": 1501,
+          "event": 243318,
+          "hold": 9163,
+          "landing": 16462,
+          "seats": 10581
+        },
+        "sold_out": true,
+        "sold_out_ms": 9007,
+        "seats_human": 1500,
+        "seats_bot": 0,
+        "seats_unsold": 0,
+        "humans": 15912,
+        "humans_attempted": 5735,
+        "humans_got_seat": 1500,
+        "human_sessions_challenged": 6,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 5,
+        "holds_human": 7600,
+        "holds_human_challenged": 6,
+        "bot_operators": 509,
+        "bot_sessions": 1154,
+        "bot_sessions_challenged": 1084,
+        "holds_bot": 1563,
+        "holds_bot_challenged": 1084,
+        "holds_challenged": 1090,
+        "personas": {
+          "auto_refresh": {
+            "persons": 748,
+            "attempted": 681,
+            "got_seat": 149,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 858,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 7215,
+            "attempted": 761,
+            "got_seat": 8,
+            "challenged": 1,
+            "gave_up": 0,
+            "holds": 772,
+            "holds_challenged": 1
+          },
+          "fan_ready": {
+            "persons": 4025,
+            "attempted": 3899,
+            "got_seat": 1340,
+            "challenged": 4,
+            "gave_up": 0,
+            "holds": 5518,
+            "holds_challenged": 4
+          },
+          "keyboard": {
+            "persons": 942,
+            "attempted": 92,
+            "got_seat": 1,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 92,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2982,
+            "attempted": 302,
+            "got_seat": 2,
+            "challenged": 1,
+            "gave_up": 0,
+            "holds": 360,
+            "holds_challenged": 1
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 367,
+            "sessions": 367,
+            "sessions_challenged": 367,
+            "holds": 734,
+            "holds_challenged": 367,
+            "seats": 0
+          },
+          "headless": {
+            "operators": 13,
+            "sessions": 129,
+            "sessions_challenged": 116,
+            "holds": 119,
+            "holds_challenged": 116,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 112,
+            "sessions": 112,
+            "sessions_challenged": 91,
+            "holds": 200,
+            "holds_challenged": 91,
+            "seats": 0
+          },
+          "script": {
+            "operators": 17,
+            "sessions": 546,
+            "sessions_challenged": 510,
+            "holds": 510,
+            "holds_challenged": 510,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 399.755,
+      "hold_check_ns": {
+        "p50": 3625,
+        "p99": 8584,
+        "max": 27625
+      }
+    },
+    {
+      "policy": "none",
+      "war": 13,
+      "outcome": {
+        "seed": 13,
+        "stock": 1500,
+        "requests": 1534547,
+        "routes": {
+          "asset": 574218,
+          "beacon": 627247,
+          "challenge": 0,
+          "checkout": 1501,
+          "event": 292895,
+          "hold": 9240,
+          "landing": 17769,
+          "seats": 11677
+        },
+        "sold_out": true,
+        "sold_out_ms": 6663,
+        "seats_human": 1060,
+        "seats_bot": 440,
+        "seats_unsold": 0,
+        "humans": 17229,
+        "humans_attempted": 6585,
+        "humans_got_seat": 1060,
+        "human_sessions_challenged": 0,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 0,
+        "holds_human": 7894,
+        "holds_human_challenged": 0,
+        "bot_operators": 778,
+        "bot_sessions": 886,
+        "bot_sessions_challenged": 0,
+        "holds_bot": 1346,
+        "holds_bot_challenged": 0,
+        "holds_challenged": 0,
+        "personas": {
+          "auto_refresh": {
+            "persons": 766,
+            "attempted": 599,
+            "got_seat": 54,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 662,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 7263,
+            "attempted": 465,
+            "got_seat": 2,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 466,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 5482,
+            "attempted": 5289,
+            "got_seat": 1003,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 6506,
+            "holds_challenged": 0
+          },
+          "keyboard": {
+            "persons": 978,
+            "attempted": 62,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 62,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2740,
+            "attempted": 170,
+            "got_seat": 1,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 198,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 612,
+            "sessions": 612,
+            "sessions_challenged": 0,
+            "holds": 864,
+            "holds_challenged": 0,
+            "seats": 292
+          },
+          "headless": {
+            "operators": 24,
+            "sessions": 54,
+            "sessions_challenged": 0,
+            "holds": 169,
+            "holds_challenged": 0,
+            "seats": 39
+          },
+          "mimic": {
+            "operators": 131,
+            "sessions": 131,
+            "sessions_challenged": 0,
+            "holds": 143,
+            "holds_challenged": 0,
+            "seats": 27
+          },
+          "script": {
+            "operators": 11,
+            "sessions": 89,
+            "sessions_challenged": 0,
+            "holds": 170,
+            "holds_challenged": 0,
+            "seats": 82
+          }
+        }
+      },
+      "wall_ms": 335.942,
+      "hold_check_ns": {
+        "p50": 0,
+        "p99": 42,
+        "max": 125
+      }
+    },
+    {
+      "policy": "rules",
+      "war": 13,
+      "outcome": {
+        "seed": 13,
+        "stock": 1500,
+        "requests": 1541400,
+        "routes": {
+          "asset": 576178,
+          "beacon": 629754,
+          "challenge": 428,
+          "checkout": 1502,
+          "event": 293268,
+          "hold": 10292,
+          "landing": 17769,
+          "seats": 12209
+        },
+        "sold_out": true,
+        "sold_out_ms": 7400,
+        "seats_human": 1216,
+        "seats_bot": 284,
+        "seats_unsold": 0,
+        "humans": 17229,
+        "humans_attempted": 6758,
+        "humans_got_seat": 1216,
+        "human_sessions_challenged": 305,
+        "humans_gave_up_challenge": 17,
+        "humans_challenged_no_seat": 300,
+        "holds_human": 8625,
+        "holds_human_challenged": 305,
+        "bot_operators": 778,
+        "bot_sessions": 1296,
+        "bot_sessions_challenged": 627,
+        "holds_bot": 1667,
+        "holds_bot_challenged": 627,
+        "holds_challenged": 932,
+        "personas": {
+          "auto_refresh": {
+            "persons": 766,
+            "attempted": 629,
+            "got_seat": 58,
+            "challenged": 24,
+            "gave_up": 1,
+            "holds": 745,
+            "holds_challenged": 24
+          },
+          "casual": {
+            "persons": 7263,
+            "attempted": 548,
+            "got_seat": 3,
+            "challenged": 2,
+            "gave_up": 0,
+            "holds": 555,
+            "holds_challenged": 2
+          },
+          "fan_ready": {
+            "persons": 5482,
+            "attempted": 5301,
+            "got_seat": 1153,
+            "challenged": 279,
+            "gave_up": 16,
+            "holds": 7011,
+            "holds_challenged": 279
+          },
+          "keyboard": {
+            "persons": 978,
+            "attempted": 79,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 79,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2740,
+            "attempted": 201,
+            "got_seat": 2,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 235,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 612,
+            "sessions": 612,
+            "sessions_challenged": 83,
+            "holds": 972,
+            "holds_challenged": 83,
+            "seats": 272
+          },
+          "headless": {
+            "operators": 24,
+            "sessions": 198,
+            "sessions_challenged": 174,
+            "holds": 187,
+            "holds_challenged": 174,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 131,
+            "sessions": 131,
+            "sessions_challenged": 40,
+            "holds": 178,
+            "holds_challenged": 40,
+            "seats": 12
+          },
+          "script": {
+            "operators": 11,
+            "sessions": 355,
+            "sessions_challenged": 330,
+            "holds": 330,
+            "holds_challenged": 330,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 404.552,
+      "hold_check_ns": {
+        "p50": 167,
+        "p99": 333,
+        "max": 1292
+      },
+      "rules_fired": {
+        "asn_datacenter": 560,
+        "odd_headers": 330,
+        "req_5s_gt_15": 224,
+        "since_seats_lt_1s": 715,
+        "total": 1023,
+        "ua_script_or_headless": 181
+      }
+    },
+    {
+      "policy": "model",
+      "war": 13,
+      "outcome": {
+        "seed": 13,
+        "stock": 1500,
+        "requests": 1547872,
+        "routes": {
+          "asset": 577226,
+          "beacon": 634058,
+          "challenge": 714,
+          "checkout": 1502,
+          "event": 293293,
+          "hold": 10873,
+          "landing": 17769,
+          "seats": 12437
+        },
+        "sold_out": true,
+        "sold_out_ms": 7962,
+        "seats_human": 1500,
+        "seats_bot": 0,
+        "seats_unsold": 0,
+        "humans": 17229,
+        "humans_attempted": 6874,
+        "humans_got_seat": 1500,
+        "human_sessions_challenged": 6,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 6,
+        "holds_human": 8903,
+        "holds_human_challenged": 6,
+        "bot_operators": 778,
+        "bot_sessions": 1314,
+        "bot_sessions_challenged": 1230,
+        "holds_bot": 1970,
+        "holds_bot_challenged": 1230,
+        "holds_challenged": 1236,
+        "personas": {
+          "auto_refresh": {
+            "persons": 766,
+            "attempted": 646,
+            "got_seat": 88,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 779,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 7263,
+            "attempted": 605,
+            "got_seat": 5,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 611,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 5482,
+            "attempted": 5306,
+            "got_seat": 1405,
+            "challenged": 6,
+            "gave_up": 0,
+            "holds": 7158,
+            "holds_challenged": 6
+          },
+          "keyboard": {
+            "persons": 978,
+            "attempted": 88,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 88,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2740,
+            "attempted": 229,
+            "got_seat": 2,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 267,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 612,
+            "sessions": 612,
+            "sessions_challenged": 612,
+            "holds": 1224,
+            "holds_challenged": 612,
+            "seats": 0
+          },
+          "headless": {
+            "operators": 24,
+            "sessions": 216,
+            "sessions_challenged": 192,
+            "holds": 194,
+            "holds_challenged": 192,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 131,
+            "sessions": 131,
+            "sessions_challenged": 96,
+            "holds": 222,
+            "holds_challenged": 96,
+            "seats": 0
+          },
+          "script": {
+            "operators": 11,
+            "sessions": 355,
+            "sessions_challenged": 330,
+            "holds": 330,
+            "holds_challenged": 330,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 454.702,
+      "hold_check_ns": {
+        "p50": 3500,
+        "p99": 8417,
+        "max": 27334
+      }
+    },
+    {
+      "policy": "none",
+      "war": 14,
+      "outcome": {
+        "seed": 14,
+        "stock": 1500,
+        "requests": 1494891,
+        "routes": {
+          "asset": 523724,
+          "beacon": 678572,
+          "challenge": 0,
+          "checkout": 1500,
+          "event": 254928,
+          "hold": 7820,
+          "landing": 18437,
+          "seats": 9910
+        },
+        "sold_out": true,
+        "sold_out_ms": 7262,
+        "seats_human": 1006,
+        "seats_bot": 494,
+        "seats_unsold": 0,
+        "humans": 17968,
+        "humans_attempted": 5324,
+        "humans_got_seat": 1006,
+        "human_sessions_challenged": 0,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 0,
+        "holds_human": 6510,
+        "holds_human_challenged": 0,
+        "bot_operators": 643,
+        "bot_sessions": 816,
+        "bot_sessions_challenged": 0,
+        "holds_bot": 1310,
+        "holds_bot_challenged": 0,
+        "holds_challenged": 0,
+        "personas": {
+          "auto_refresh": {
+            "persons": 931,
+            "attempted": 780,
+            "got_seat": 116,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 889,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 9792,
+            "attempted": 677,
+            "got_seat": 5,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 681,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 3743,
+            "attempted": 3619,
+            "got_seat": 883,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 4655,
+            "holds_challenged": 0
+          },
+          "keyboard": {
+            "persons": 1038,
+            "attempted": 73,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 73,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2464,
+            "attempted": 175,
+            "got_seat": 2,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 212,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 503,
+            "sessions": 503,
+            "sessions_challenged": 0,
+            "holds": 728,
+            "holds_challenged": 0,
+            "seats": 278
+          },
+          "headless": {
+            "operators": 22,
+            "sessions": 62,
+            "sessions_challenged": 0,
+            "holds": 162,
+            "holds_challenged": 0,
+            "seats": 49
+          },
+          "mimic": {
+            "operators": 98,
+            "sessions": 98,
+            "sessions_challenged": 0,
+            "holds": 128,
+            "holds_challenged": 0,
+            "seats": 21
+          },
+          "script": {
+            "operators": 20,
+            "sessions": 153,
+            "sessions_challenged": 0,
+            "holds": 292,
+            "holds_challenged": 0,
+            "seats": 146
+          }
+        }
+      },
+      "wall_ms": 329.514,
+      "hold_check_ns": {
+        "p50": 0,
+        "p99": 42,
+        "max": 2334
+      }
+    },
+    {
+      "policy": "rules",
+      "war": 14,
+      "outcome": {
+        "seed": 14,
+        "stock": 1500,
+        "requests": 1505019,
+        "routes": {
+          "asset": 527305,
+          "beacon": 681708,
+          "challenge": 372,
+          "checkout": 1500,
+          "event": 255533,
+          "hold": 9189,
+          "landing": 18437,
+          "seats": 10975
+        },
+        "sold_out": true,
+        "sold_out_ms": 8492,
+        "seats_human": 1225,
+        "seats_bot": 275,
+        "seats_unsold": 0,
+        "humans": 17968,
+        "humans_attempted": 5677,
+        "humans_got_seat": 1225,
+        "human_sessions_challenged": 251,
+        "humans_gave_up_challenge": 6,
+        "humans_challenged_no_seat": 241,
+        "holds_human": 7422,
+        "holds_human_challenged": 251,
+        "bot_operators": 643,
+        "bot_sessions": 1444,
+        "bot_sessions_challenged": 905,
+        "holds_bot": 1767,
+        "holds_bot_challenged": 905,
+        "holds_challenged": 1156,
+        "personas": {
+          "auto_refresh": {
+            "persons": 931,
+            "attempted": 821,
+            "got_seat": 132,
+            "challenged": 27,
+            "gave_up": 1,
+            "holds": 1023,
+            "holds_challenged": 27
+          },
+          "casual": {
+            "persons": 9792,
+            "attempted": 898,
+            "got_seat": 7,
+            "challenged": 4,
+            "gave_up": 0,
+            "holds": 909,
+            "holds_challenged": 4
+          },
+          "fan_ready": {
+            "persons": 3743,
+            "attempted": 3632,
+            "got_seat": 1080,
+            "challenged": 220,
+            "gave_up": 5,
+            "holds": 5115,
+            "holds_challenged": 220
+          },
+          "keyboard": {
+            "persons": 1038,
+            "attempted": 96,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 96,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2464,
+            "attempted": 230,
+            "got_seat": 6,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 279,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 503,
+            "sessions": 503,
+            "sessions_challenged": 85,
+            "holds": 817,
+            "holds_challenged": 85,
+            "seats": 267
+          },
+          "headless": {
+            "operators": 22,
+            "sessions": 206,
+            "sessions_challenged": 184,
+            "holds": 197,
+            "holds_challenged": 184,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 98,
+            "sessions": 98,
+            "sessions_challenged": 36,
+            "holds": 153,
+            "holds_challenged": 36,
+            "seats": 8
+          },
+          "script": {
+            "operators": 20,
+            "sessions": 637,
+            "sessions_challenged": 600,
+            "holds": 600,
+            "holds_challenged": 600,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 396.093,
+      "hold_check_ns": {
+        "p50": 166,
+        "p99": 333,
+        "max": 875
+      },
+      "rules_fired": {
+        "asn_datacenter": 729,
+        "odd_headers": 600,
+        "req_5s_gt_15": 229,
+        "since_seats_lt_1s": 984,
+        "total": 1233,
+        "ua_script_or_headless": 509
+      }
+    },
+    {
+      "policy": "model",
+      "war": 14,
+      "outcome": {
+        "seed": 14,
+        "stock": 1500,
+        "requests": 1510319,
+        "routes": {
+          "asset": 528240,
+          "beacon": 685408,
+          "challenge": 591,
+          "checkout": 1501,
+          "event": 255562,
+          "hold": 9529,
+          "landing": 18437,
+          "seats": 11051
+        },
+        "sold_out": true,
+        "sold_out_ms": 8970,
+        "seats_human": 1500,
+        "seats_bot": 0,
+        "seats_unsold": 0,
+        "humans": 17968,
+        "humans_attempted": 5791,
+        "humans_got_seat": 1500,
+        "human_sessions_challenged": 7,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 7,
+        "holds_human": 7545,
+        "holds_human_challenged": 7,
+        "bot_operators": 643,
+        "bot_sessions": 1458,
+        "bot_sessions_challenged": 1382,
+        "holds_bot": 1984,
+        "holds_bot_challenged": 1382,
+        "holds_challenged": 1389,
+        "personas": {
+          "auto_refresh": {
+            "persons": 931,
+            "attempted": 833,
+            "got_seat": 177,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 1042,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 9792,
+            "attempted": 968,
+            "got_seat": 11,
+            "challenged": 4,
+            "gave_up": 0,
+            "holds": 983,
+            "holds_challenged": 4
+          },
+          "fan_ready": {
+            "persons": 3743,
+            "attempted": 3634,
+            "got_seat": 1304,
+            "challenged": 3,
+            "gave_up": 0,
+            "holds": 5113,
+            "holds_challenged": 3
+          },
+          "keyboard": {
+            "persons": 1038,
+            "attempted": 110,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 110,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2464,
+            "attempted": 246,
+            "got_seat": 8,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 297,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 503,
+            "sessions": 503,
+            "sessions_challenged": 503,
+            "holds": 1006,
+            "holds_challenged": 503,
+            "seats": 0
+          },
+          "headless": {
+            "operators": 22,
+            "sessions": 220,
+            "sessions_challenged": 198,
+            "holds": 201,
+            "holds_challenged": 198,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 98,
+            "sessions": 98,
+            "sessions_challenged": 81,
+            "holds": 177,
+            "holds_challenged": 81,
+            "seats": 0
+          },
+          "script": {
+            "operators": 20,
+            "sessions": 637,
+            "sessions_challenged": 600,
+            "holds": 600,
+            "holds_challenged": 600,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 436.398,
+      "hold_check_ns": {
+        "p50": 3750,
+        "p99": 8500,
+        "max": 19000
+      }
+    },
+    {
+      "policy": "none",
+      "war": 15,
+      "outcome": {
+        "seed": 15,
+        "stock": 1500,
+        "requests": 1263446,
+        "routes": {
+          "asset": 451073,
+          "beacon": 562317,
+          "challenge": 0,
+          "checkout": 1499,
+          "event": 216514,
+          "hold": 7549,
+          "landing": 15247,
+          "seats": 9247
+        },
+        "sold_out": true,
+        "sold_out_ms": 8435,
+        "seats_human": 1121,
+        "seats_bot": 379,
+        "seats_unsold": 0,
+        "humans": 14769,
+        "humans_attempted": 4991,
+        "humans_got_seat": 1121,
+        "human_sessions_challenged": 0,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 0,
+        "holds_human": 6583,
+        "holds_human_challenged": 0,
+        "bot_operators": 451,
+        "bot_sessions": 594,
+        "bot_sessions_challenged": 0,
+        "holds_bot": 966,
+        "holds_bot_challenged": 0,
+        "holds_challenged": 0,
+        "personas": {
+          "auto_refresh": {
+            "persons": 563,
+            "attempted": 505,
+            "got_seat": 102,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 631,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 7567,
+            "attempted": 687,
+            "got_seat": 10,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 695,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 3650,
+            "attempted": 3533,
+            "got_seat": 1007,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 4956,
+            "holds_challenged": 0
+          },
+          "keyboard": {
+            "persons": 736,
+            "attempted": 61,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 61,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2253,
+            "attempted": 205,
+            "got_seat": 2,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 240,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 278,
+            "sessions": 278,
+            "sessions_challenged": 0,
+            "holds": 424,
+            "holds_challenged": 0,
+            "seats": 186
+          },
+          "headless": {
+            "operators": 17,
+            "sessions": 48,
+            "sessions_challenged": 0,
+            "holds": 141,
+            "holds_challenged": 0,
+            "seats": 37
+          },
+          "mimic": {
+            "operators": 140,
+            "sessions": 140,
+            "sessions_challenged": 0,
+            "holds": 191,
+            "holds_challenged": 0,
+            "seats": 38
+          },
+          "script": {
+            "operators": 16,
+            "sessions": 128,
+            "sessions_challenged": 0,
+            "holds": 210,
+            "holds_challenged": 0,
+            "seats": 118
+          }
+        }
+      },
+      "wall_ms": 269.224,
+      "hold_check_ns": {
+        "p50": 0,
+        "p99": 42,
+        "max": 125
+      }
+    },
+    {
+      "policy": "rules",
+      "war": 15,
+      "outcome": {
+        "seed": 15,
+        "stock": 1500,
+        "requests": 1270795,
+        "routes": {
+          "asset": 453554,
+          "beacon": 564818,
+          "challenge": 349,
+          "checkout": 1501,
+          "event": 217003,
+          "hold": 8487,
+          "landing": 15247,
+          "seats": 9836
+        },
+        "sold_out": true,
+        "sold_out_ms": 9473,
+        "seats_human": 1314,
+        "seats_bot": 186,
+        "seats_unsold": 0,
+        "humans": 14769,
+        "humans_attempted": 5202,
+        "humans_got_seat": 1314,
+        "human_sessions_challenged": 246,
+        "humans_gave_up_challenge": 8,
+        "humans_challenged_no_seat": 234,
+        "holds_human": 7157,
+        "holds_human_challenged": 246,
+        "bot_operators": 451,
+        "bot_sessions": 1112,
+        "bot_sessions_challenged": 747,
+        "holds_bot": 1330,
+        "holds_bot_challenged": 747,
+        "holds_challenged": 993,
+        "personas": {
+          "auto_refresh": {
+            "persons": 563,
+            "attempted": 529,
+            "got_seat": 123,
+            "challenged": 25,
+            "gave_up": 1,
+            "holds": 697,
+            "holds_challenged": 25
+          },
+          "casual": {
+            "persons": 7567,
+            "attempted": 810,
+            "got_seat": 17,
+            "challenged": 1,
+            "gave_up": 0,
+            "holds": 828,
+            "holds_challenged": 1
+          },
+          "fan_ready": {
+            "persons": 3650,
+            "attempted": 3536,
+            "got_seat": 1170,
+            "challenged": 220,
+            "gave_up": 7,
+            "holds": 5265,
+            "holds_challenged": 220
+          },
+          "keyboard": {
+            "persons": 736,
+            "attempted": 71,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 71,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2253,
+            "attempted": 256,
+            "got_seat": 4,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 296,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 278,
+            "sessions": 278,
+            "sessions_challenged": 52,
+            "holds": 452,
+            "holds_challenged": 52,
+            "seats": 170
+          },
+          "headless": {
+            "operators": 17,
+            "sessions": 181,
+            "sessions_challenged": 164,
+            "holds": 167,
+            "holds_challenged": 164,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 140,
+            "sessions": 140,
+            "sessions_challenged": 51,
+            "holds": 231,
+            "holds_challenged": 51,
+            "seats": 16
+          },
+          "script": {
+            "operators": 16,
+            "sessions": 513,
+            "sessions_challenged": 480,
+            "holds": 480,
+            "holds_challenged": 480,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 327.879,
+      "hold_check_ns": {
+        "p50": 167,
+        "p99": 375,
+        "max": 1250
+      },
+      "rules_fired": {
+        "asn_datacenter": 643,
+        "odd_headers": 480,
+        "req_5s_gt_15": 230,
+        "since_seats_lt_1s": 791,
+        "total": 1042,
+        "ua_script_or_headless": 370
+      }
+    },
+    {
+      "policy": "model",
+      "war": 15,
+      "outcome": {
+        "seed": 15,
+        "stock": 1500,
+        "requests": 1273839,
+        "routes": {
+          "asset": 453929,
+          "beacon": 567041,
+          "challenge": 404,
+          "checkout": 1500,
+          "event": 217015,
+          "hold": 8706,
+          "landing": 15247,
+          "seats": 9997
+        },
+        "sold_out": true,
+        "sold_out_ms": 9880,
+        "seats_human": 1499,
+        "seats_bot": 1,
+        "seats_unsold": 0,
+        "humans": 14769,
+        "humans_attempted": 5284,
+        "humans_got_seat": 1499,
+        "human_sessions_challenged": 2,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 2,
+        "holds_human": 7236,
+        "holds_human_challenged": 2,
+        "bot_operators": 451,
+        "bot_sessions": 1115,
+        "bot_sessions_challenged": 1049,
+        "holds_bot": 1470,
+        "holds_bot_challenged": 1049,
+        "holds_challenged": 1051,
+        "personas": {
+          "auto_refresh": {
+            "persons": 563,
+            "attempted": 534,
+            "got_seat": 148,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 703,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 7567,
+            "attempted": 865,
+            "got_seat": 19,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 889,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 3650,
+            "attempted": 3536,
+            "got_seat": 1328,
+            "challenged": 2,
+            "gave_up": 0,
+            "holds": 5249,
+            "holds_challenged": 2
+          },
+          "keyboard": {
+            "persons": 736,
+            "attempted": 79,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 80,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 2253,
+            "attempted": 270,
+            "got_seat": 4,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 315,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 278,
+            "sessions": 278,
+            "sessions_challenged": 278,
+            "holds": 556,
+            "holds_challenged": 278,
+            "seats": 0
+          },
+          "headless": {
+            "operators": 17,
+            "sessions": 184,
+            "sessions_challenged": 167,
+            "holds": 173,
+            "holds_challenged": 167,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 140,
+            "sessions": 140,
+            "sessions_challenged": 124,
+            "holds": 261,
+            "holds_challenged": 124,
+            "seats": 1
+          },
+          "script": {
+            "operators": 16,
+            "sessions": 513,
+            "sessions_challenged": 480,
+            "holds": 480,
+            "holds_challenged": 480,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 363.994,
+      "hold_check_ns": {
+        "p50": 3542,
+        "p99": 8417,
+        "max": 28542
+      }
+    },
+    {
+      "policy": "none",
+      "war": 16,
+      "outcome": {
+        "seed": 16,
+        "stock": 1500,
+        "requests": 1236211,
+        "routes": {
+          "asset": 458484,
+          "beacon": 523060,
+          "challenge": 0,
+          "checkout": 1499,
+          "event": 221257,
+          "hold": 7875,
+          "landing": 14495,
+          "seats": 9541
+        },
+        "sold_out": true,
+        "sold_out_ms": 8183,
+        "seats_human": 1037,
+        "seats_bot": 463,
+        "seats_unsold": 0,
+        "humans": 14027,
+        "humans_attempted": 4997,
+        "humans_got_seat": 1037,
+        "human_sessions_challenged": 0,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 0,
+        "holds_human": 6547,
+        "holds_human_challenged": 0,
+        "bot_operators": 620,
+        "bot_sessions": 783,
+        "bot_sessions_challenged": 0,
+        "holds_bot": 1328,
+        "holds_bot_challenged": 0,
+        "holds_challenged": 0,
+        "personas": {
+          "auto_refresh": {
+            "persons": 802,
+            "attempted": 704,
+            "got_seat": 116,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 867,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 6842,
+            "attempted": 585,
+            "got_seat": 3,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 591,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 3555,
+            "attempted": 3432,
+            "got_seat": 917,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 4779,
+            "holds_challenged": 0
+          },
+          "keyboard": {
+            "persons": 829,
+            "attempted": 67,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 67,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 1999,
+            "attempted": 209,
+            "got_seat": 1,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 243,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 406,
+            "sessions": 406,
+            "sessions_challenged": 0,
+            "holds": 624,
+            "holds_challenged": 0,
+            "seats": 244
+          },
+          "headless": {
+            "operators": 27,
+            "sessions": 74,
+            "sessions_challenged": 0,
+            "holds": 196,
+            "holds_challenged": 0,
+            "seats": 65
+          },
+          "mimic": {
+            "operators": 169,
+            "sessions": 169,
+            "sessions_challenged": 0,
+            "holds": 236,
+            "holds_challenged": 0,
+            "seats": 30
+          },
+          "script": {
+            "operators": 18,
+            "sessions": 134,
+            "sessions_challenged": 0,
+            "holds": 272,
+            "holds_challenged": 0,
+            "seats": 124
+          }
+        }
+      },
+      "wall_ms": 259.45,
+      "hold_check_ns": {
+        "p50": 0,
+        "p99": 42,
+        "max": 84
+      }
+    },
+    {
+      "policy": "rules",
+      "war": 16,
+      "outcome": {
+        "seed": 16,
+        "stock": 1500,
+        "requests": 1245914,
+        "routes": {
+          "asset": 462095,
+          "beacon": 525992,
+          "challenge": 406,
+          "checkout": 1500,
+          "event": 221872,
+          "hold": 9110,
+          "landing": 14495,
+          "seats": 10444
+        },
+        "sold_out": true,
+        "sold_out_ms": 9591,
+        "seats_human": 1241,
+        "seats_bot": 259,
+        "seats_unsold": 0,
+        "humans": 14027,
+        "humans_attempted": 5259,
+        "humans_got_seat": 1241,
+        "human_sessions_challenged": 279,
+        "humans_gave_up_challenge": 8,
+        "humans_challenged_no_seat": 263,
+        "holds_human": 7345,
+        "holds_human_challenged": 279,
+        "bot_operators": 620,
+        "bot_sessions": 1436,
+        "bot_sessions_challenged": 929,
+        "holds_bot": 1765,
+        "holds_bot_challenged": 929,
+        "holds_challenged": 1208,
+        "personas": {
+          "auto_refresh": {
+            "persons": 802,
+            "attempted": 740,
+            "got_seat": 140,
+            "challenged": 34,
+            "gave_up": 0,
+            "holds": 1003,
+            "holds_challenged": 34
+          },
+          "casual": {
+            "persons": 6842,
+            "attempted": 740,
+            "got_seat": 9,
+            "challenged": 3,
+            "gave_up": 0,
+            "holds": 760,
+            "holds_challenged": 3
+          },
+          "fan_ready": {
+            "persons": 3555,
+            "attempted": 3439,
+            "got_seat": 1089,
+            "challenged": 242,
+            "gave_up": 8,
+            "holds": 5195,
+            "holds_challenged": 242
+          },
+          "keyboard": {
+            "persons": 829,
+            "attempted": 86,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 86,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 1999,
+            "attempted": 254,
+            "got_seat": 3,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 301,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 406,
+            "sessions": 406,
+            "sessions_challenged": 73,
+            "holds": 689,
+            "holds_challenged": 73,
+            "seats": 238
+          },
+          "headless": {
+            "operators": 27,
+            "sessions": 289,
+            "sessions_challenged": 262,
+            "holds": 270,
+            "holds_challenged": 262,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 169,
+            "sessions": 169,
+            "sessions_challenged": 54,
+            "holds": 266,
+            "holds_challenged": 54,
+            "seats": 21
+          },
+          "script": {
+            "operators": 18,
+            "sessions": 572,
+            "sessions_challenged": 540,
+            "holds": 540,
+            "holds_challenged": 540,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 314.315,
+      "hold_check_ns": {
+        "p50": 166,
+        "p99": 292,
+        "max": 6250
+      },
+      "rules_fired": {
+        "asn_datacenter": 748,
+        "odd_headers": 540,
+        "req_5s_gt_15": 252,
+        "since_seats_lt_1s": 982,
+        "total": 1256,
+        "ua_script_or_headless": 330
+      }
+    },
+    {
+      "policy": "model",
+      "war": 16,
+      "outcome": {
+        "seed": 16,
+        "stock": 1500,
+        "requests": 1248454,
+        "routes": {
+          "asset": 461733,
+          "beacon": 528880,
+          "challenge": 551,
+          "checkout": 1500,
+          "event": 221878,
+          "hold": 9166,
+          "landing": 14495,
+          "seats": 10251
+        },
+        "sold_out": true,
+        "sold_out_ms": 9766,
+        "seats_human": 1500,
+        "seats_bot": 0,
+        "seats_unsold": 0,
+        "humans": 14027,
+        "humans_attempted": 5298,
+        "humans_got_seat": 1500,
+        "human_sessions_challenged": 1,
+        "humans_gave_up_challenge": 0,
+        "humans_challenged_no_seat": 1,
+        "holds_human": 7235,
+        "holds_human_challenged": 1,
+        "bot_operators": 620,
+        "bot_sessions": 1441,
+        "bot_sessions_challenged": 1357,
+        "holds_bot": 1931,
+        "holds_bot_challenged": 1357,
+        "holds_challenged": 1358,
+        "personas": {
+          "auto_refresh": {
+            "persons": 802,
+            "attempted": 743,
+            "got_seat": 185,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 986,
+            "holds_challenged": 0
+          },
+          "casual": {
+            "persons": 6842,
+            "attempted": 767,
+            "got_seat": 12,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 786,
+            "holds_challenged": 0
+          },
+          "fan_ready": {
+            "persons": 3555,
+            "attempted": 3440,
+            "got_seat": 1300,
+            "challenged": 1,
+            "gave_up": 0,
+            "holds": 5065,
+            "holds_challenged": 1
+          },
+          "keyboard": {
+            "persons": 829,
+            "attempted": 90,
+            "got_seat": 0,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 90,
+            "holds_challenged": 0
+          },
+          "mobile_flaky": {
+            "persons": 1999,
+            "attempted": 258,
+            "got_seat": 3,
+            "challenged": 0,
+            "gave_up": 0,
+            "holds": 308,
+            "holds_challenged": 0
+          }
+        },
+        "families": {
+          "farm": {
+            "operators": 406,
+            "sessions": 406,
+            "sessions_challenged": 406,
+            "holds": 812,
+            "holds_challenged": 406,
+            "seats": 0
+          },
+          "headless": {
+            "operators": 27,
+            "sessions": 294,
+            "sessions_challenged": 267,
+            "holds": 271,
+            "holds_challenged": 267,
+            "seats": 0
+          },
+          "mimic": {
+            "operators": 169,
+            "sessions": 169,
+            "sessions_challenged": 144,
+            "holds": 308,
+            "holds_challenged": 144,
+            "seats": 0
+          },
+          "script": {
+            "operators": 18,
+            "sessions": 572,
+            "sessions_challenged": 540,
+            "holds": 540,
+            "holds_challenged": 540,
+            "seats": 0
+          }
+        }
+      },
+      "wall_ms": 351.717,
+      "hold_check_ns": {
+        "p50": 3625,
+        "p99": 8375,
+        "max": 25041
+      }
+    }
+  ]
+}
