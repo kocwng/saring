@@ -4,11 +4,11 @@ Jam 10.00 war tiket dibuka. Jam 10.00 lewat 8 detik kursinya habis. Sepertiganya
 
 Project ini lanjutan kedua dari [War Tiket](https://github.com/kocwng/war-ticket), setelah [Triase](https://github.com/kocwng/triase). Di War Tiket pertanyaannya gimana caranya stok tetap benar waktu diserbu. Di sini pertanyaannya: siapa yang menyerbu? Aku ingin tahu seberapa jauh model machine learning kecil bisa membedakan bot calo dari fans yang sama-sama buru-buru, kalau model itu harus memutuskan di tengah request path dalam hitungan mikrodetik.
 
-Saring adalah middleware Go yang menilai setiap request "ambil kursi" (Hold). Kalau skornya terlalu mirip bot, request itu dijawab dengan challenge, bukan kursi. Modelnya gradient boosting yang dilatih di Python, lalu di-export ke Go supaya bisa jalan tanpa dependency, dengan parity test yang memastikan Go dan Python memberi skor yang sama.
+Saring adalah middleware Go yang memberi skor ke setiap request Hold, yaitu request yang dikirim aplikasi untuk menahan kursi waktu ada yang menekan tombol ambil kursi. Jika tingkah session pengirimnya terlalu mirip bot, maka alih-alih mendapat kursi, ia akan mendapatkan challenge. Modelnya gradient boosting yang dilatih di Python, lalu di-export ke Go supaya bisa jalan tanpa dependency, dengan parity test yang memastikan Go dan Python memberi skor yang sama.
 
-Hasilnya bisa diputar ulang di [kocwng.github.io/saring](https://kocwng.github.io/saring/): peta 1.500 kursi yang terisi di setiap policy, dan enam session yang dilihat dari dekat, lengkap dengan skor model di setiap Hold.
+Hasilnya bisa diputar ulang di [kocwng.github.io/saring](https://kocwng.github.io/saring/): denah 1.500 kursi yang terisi di setiap policy, dan enam session yang dilihat dari dekat, lengkap dengan skor model di setiap Hold.
 
-Satu hal yang harus jelas dari awal: **semua trafiknya simulasi**. Aku tidak punya log war tiket sungguhan, jadi aku menulis simulator yang berisi ribuan manusia dan empat jenis bot. Itu artinya angka di bawah mengukur seberapa baik model mempelajari dunia yang aku buat sendiri. Sebagian besar README ini justru membahas di mana batasnya.
+Semua trafiknya datang dari simulator yang berisi ribuan manusia dan empat jenis bot. Sebagian besar README ini membahas di mana modelnya mulai gagal, karena bagian itu yang paling menarik.
 
 ## Hasilnya
 
@@ -23,7 +23,7 @@ Aku memutar ulang enam war uji (seed 11 sampai 16, tidak pernah dipakai untuk tr
 
 Angka di atas median dari enam war, range di dalam kurung.
 
-- **Rules lebar.** Ini rules yang biasa ditulis orang: UA script atau headless, urutan header janggal, IP datacenter, lebih dari 15 request dalam 5 detik, atau Hold kurang dari 1 detik setelah membuka peta kursi. Kursi calo turun ke 16,9%, tapi 325 manusia per war ikut kena, kebanyakan pengguna VPN dan fans yang klik-nya cepat.
+- **Rules lebar.** Ini rules yang biasa ditulis orang: UA script atau headless, urutan header janggal, IP datacenter, lebih dari 15 request dalam 5 detik, atau Hold kurang dari 1 detik setelah halaman pilih kursi terbuka. Kursi calo turun ke 16,9%, tapi 325 manusia per war ikut kena, kebanyakan pengguna VPN dan fans yang klik-nya cepat.
 - **Rules tegas.** Cuma UA dan header. Tidak ada manusia yang kena, tapi hanya bot paling polos yang tertangkap.
 - **Model.** Kursi calo turun ke 5,9%, dan cuma 3 manusia per war yang kena challenge. Hasilnya sekitar 380 fans lebih banyak dapat kursi di setiap war.
 
@@ -45,17 +45,17 @@ Empat jenis bot-nya:
 - **script**: library HTTP dari IP datacenter. Sebagian langsung POST Hold tanpa membuka halaman apa pun.
 - **headless**: Chromium yang dikendalikan script, waktu tunggunya hampir konstan.
 - **farm**: browser sungguhan lewat proxy residensial dan seluler, dioperasikan puluhan operator dengan setelan masing-masing.
-- **mimic**: bot yang sengaja meniru fans cepat, dengan delay lognormal dan gerakan mouse palsu.
+- **mimic**: bot yang dibuat supaya kelihatan seperti fans yang sudah siap di depan layar. Jeda antar-klik-nya acak seperti orang (lognormal) dan gerakan mouse-nya palsu.
 
 Mimic memang dibuat untuk susah, dan hasilnya sesuai: cuma 39% yang tertangkap. Kalau dilihat per operator, median recall operator mimic 34%, sedangkan operator farm 91%.
 
 Manusia yang kena hampir semuanya persona `fan_ready`: 27 dari 24 ribu session, orang yang sudah siap di halaman sejak menit-menit terakhir lalu klik secepat mungkin. Di simulator, mereka kelompok yang paling mirip bot.
 
-Feature yang paling dipakai model (permutation importance di war validasi) adalah jarak antara membuka peta kursi dan Hold, rata-rata dan sebaran jarak antar-klik, waktu pertama kali session terlihat, dan apakah IP-nya dari jaringan seluler.
+Feature yang paling dipakai model (permutation importance di war validasi) adalah berapa lama session diam di halaman pilih kursi sebelum Hold, rata-rata dan variasi jeda antar-klik, waktu pertama kali session terlihat, dan apakah IP-nya dari jaringan seluler.
 
 ## Yang tidak bisa ditangkap
 
-Angka recall 80,6% di atas diukur di war baru, tapi bot-nya tetap berasal dari keluarga yang sama dengan data training. Pertanyaan yang lebih jujur: kalau muncul jenis bot yang belum pernah dilihat, apa yang terjadi?
+Angka recall 80,6% di atas diukur di war baru, tapi bot-nya tetap berasal dari keluarga yang sama dengan data training. Bagaimana kalau yang muncul jenis bot yang belum pernah dilihat sama sekali?
 
 Untuk menjawabnya aku melatih ulang model empat kali. Setiap kali, satu keluarga bot aku buang dari training dan validasi, lalu recall-nya diukur di war uji.
 
@@ -72,17 +72,17 @@ Bot yang kasar (script, headless) tetap tertangkap walau belum pernah dilihat, k
 
 Hasil di atas adalah percobaan ketiga, dan dua percobaan sebelumnya mengajarkan hal yang menurutku lebih penting dari angkanya sendiri.
 
-**Percobaan pertama terlalu bagus.** PR-AUC 0,9995, recall 100% di keempat keluarga bot, dan cuma 6 manusia per war yang kena. Waktu aku lihat feature mana yang dipakai, ketahuan bahwa setiap keluarga bot di simulatorku punya satu tanda yang terlalu bersih. Mimic selalu memuat semua asset di setiap halaman karena profil browsernya tanpa cache. Farm selalu memakai delay uniform. Semua manusia mengirim telemetry. Operator sungguhan tinggal membalik satu setting untuk menghapus tanda seperti itu. Hasil ini aku simpan di [`results/v1/`](results/v1/) sebagai pengingat.
+**Percobaan pertama terlalu bagus.** PR-AUC 0,9995, recall 100% di keempat keluarga bot, dan cuma 6 manusia per war yang kena. Waktu aku lihat feature mana yang dipakai, ketahuan bahwa setiap keluarga bot di simulatorku punya satu tanda yang terlalu bersih. Mimic selalu memuat semua asset di setiap halaman karena profil browsernya tanpa cache. Farm selalu memakai delay uniform. Semua manusia mengirim telemetry. Operator sungguhan tinggal membalik satu setting untuk menghapus tanda seperti itu. Hasilnya ada di [`results/v1/`](results/v1/).
 
 **Percobaan kedua** memberi setiap operator farm dan mimic setelan sendiri (sebagian pakai cache, sebagian delay lognormal, sebagian memblokir telemetry), menambah manusia yang memakai adblock, dan memberi jitter ke sebagian operator headless. Recall turun ke sekitar 81%, dan angka itu lebih masuk akal.
 
 Lalu aku meminta review independen dengan satu instruksi: cari apa saja yang membuat angkanya salah atau tidak jujur. Ada tiga temuan besar:
 
-1. **Model buta terhadap bot paling murah.** Semua bot di simulator membuka peta kursi sebelum Hold, jadi model tidak pernah melihat session yang langsung POST Hold. Cookie baru dari python-requests di IP datacenter yang langsung Hold dapat skor 0,004, jauh di bawah threshold. Rules lebar justru menangkapnya. Model yang kelihatan jauh lebih bagus ternyata kalah dari rules sederhana di kasus paling dasar.
+1. **Model buta terhadap bot paling murah.** Semua bot di simulator membuka halaman pilih kursi dulu sebelum Hold, jadi model tidak pernah melihat session yang langsung POST Hold. Cookie baru dari python-requests di IP datacenter yang langsung Hold dapat skor 0,004, jauh di bawah threshold. Rules lebar justru menangkapnya. Model yang kelihatan jauh lebih bagus ternyata kalah dari rules sederhana di kasus paling dasar.
 2. **Model dilatih di titik yang berbeda dengan saat dipakai.** Data training cuma berisi Hold pertama setiap session, padahal middleware menilai setiap Hold, termasuk retry setelah kursinya keburu diambil orang. Di Hold kedua, manusia kena sepuluh kali lebih sering daripada di Hold pertama (1,5% lawan 0,14%), jadi angka "0,1% manusia" sebenarnya sekitar 0,3% per orang.
 3. **Median-ku salah.** Untuk enam war aku mengambil median atas, sehingga baseline "tanpa proteksi" kelihatan lebih buruk dari seharusnya.
 
-Di percobaan ketiga semuanya aku perbaiki. 40% operator script dan 30% operator headless sekarang langsung Hold tanpa membuka peta kursi. Data training berisi setiap Hold dengan bobot 1/(jumlah Hold di session itu). Threshold dipilih per session dan diletakkan di tengah dua skor, supaya selisih pembulatan antara Go dan Python tidak bisa membalik keputusan. Flag yang mencurigakan (UA script, header janggal, IP datacenter, tanpa Accept-Language) dipasangi monotonic constraint, supaya flag itu tidak bisa menurunkan skor. Cookie baru yang langsung Hold sekarang dapat skor 1,0.
+Di percobaan ketiga semuanya aku perbaiki. 40% operator script dan 30% operator headless sekarang langsung Hold tanpa membuka halaman pilih kursi. Data training berisi setiap Hold dengan bobot 1/(jumlah Hold di session itu). Threshold dipilih per session dan diletakkan di tengah dua skor, supaya selisih pembulatan antara Go dan Python tidak bisa membalik keputusan. Flag yang mencurigakan (UA script, header janggal, IP datacenter, tanpa Accept-Language) dipasangi monotonic constraint, supaya flag itu tidak bisa menurunkan skor. Cookie baru yang langsung Hold sekarang dapat skor 1,0.
 
 ## Challenge di war yang cepat sama dengan ban
 
@@ -102,7 +102,7 @@ Server-nya ikut disimulasikan: 1.500 order di 20 bagian kursi, satu Hold berhasi
 
 ### Feature
 
-[`internal/features`](internal/features/) menghitung 26 feature secara online untuk setiap session. Setiap request meng-update state berukuran tetap (sekitar 200 byte per session), tanpa menyimpan riwayat request. Isinya antara lain jumlah halaman, asset per halaman, telemetry per detik, statistik log jarak antar-klik (Welford), jarak dari peta kursi ke Hold, request dalam 5 detik terakhir, jumlah session baru dari /24 yang sama, dan flag dari jaringan serta header.
+[`internal/features`](internal/features/) menghitung 26 feature secara online untuk setiap session. Setiap request meng-update state berukuran tetap (sekitar 200 byte per session), tanpa menyimpan riwayat request. Isinya antara lain jumlah halaman, asset per halaman, telemetry per detik, statistik log jeda antar-klik (Welford), jeda dari halaman pilih kursi ke Hold, request dalam 5 detik terakhir, jumlah session baru dari /24 yang sama, dan flag dari jaringan serta header.
 
 State-nya disimpan di 64 shard yang masing-masing punya mutex, supaya middleware bisa dipanggil dari banyak goroutine. Observe plus Vector butuh sekitar 110 ns tanpa alokasi. Session yang diam lebih dari 10 menit dibuang lewat sweep yang memakai waktu request, bukan jam dinding, jadi simulasinya tetap deterministik.
 
